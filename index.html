@@ -64,194 +64,325 @@
         /* Animasi Ketuk Benda TK */
         .count-item { transition: transform 0.15s ease, opacity 0.2s ease; cursor: pointer; }
         .count-item.counted { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(16,185,129,0.7)); }
+
+        /* ================= GAYA PETA PULAU GAME ================= */
+        .ocean-map {
+            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22) 0%, transparent 32%),
+                        radial-gradient(circle at 80% 55%, rgba(6, 182, 212, 0.35) 0%, transparent 35%),
+                        radial-gradient(circle at 25% 85%, rgba(14, 165, 233, 0.45) 0%, transparent 38%),
+                        linear-gradient(180deg, #0ea5e9 0%, #22d3ee 48%, #38bdf8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .ocean-wave {
+            background-image: radial-gradient(circle at 25px 15px, rgba(255,255,255,0.22) 3px, transparent 4px),
+                              radial-gradient(circle at 75px 45px, rgba(255,255,255,0.16) 4px, transparent 5px);
+            background-size: 100px 64px;
+        }
+        /* Bentuk Pulau Hijau 3D seperti Peta Harta Karun */
+        .treasure-island {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+        }
+        .treasure-island:hover {
+            transform: translateY(-6px) scale(1.03);
+            filter: drop-shadow(0 16px 20px rgba(3, 105, 161, 0.4));
+        }
+        .island-foam {
+            background: rgba(255, 255, 255, 0.55);
+            border-radius: 50% 48% 52% 46% / 48% 52% 46% 52%;
+            padding: 10px;
+            box-shadow: 0 8px 18px rgba(0, 119, 182, 0.25);
+        }
+        .island-land {
+            background: radial-gradient(circle at 30% 25%, #bef264 0%, #84cc16 52%, #65a30d 100%);
+            border-radius: 48% 52% 46% 54% / 50% 46% 54% 50%;
+            border-bottom: 11px solid #4d7c0f;
+            box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.38),
+                        inset 0 -4px 8px rgba(54, 83, 20, 0.35),
+                        0 6px 0 0 #3f6212;
+            position: relative;
+        }
+        /* Lencana Nomor 3D Bulat */
+        .level-pin {
+            width: 54px;
+            height: 54px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            border: 4px solid #ffffff;
+            box-shadow: 0 5px 0 0 rgba(0,0,0,0.22), 0 8px 14px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 20;
+        }
+        .pin-red {
+            background: radial-gradient(circle at 35% 30%, #fb7185 0%, #e11d48 70%, #be123c 100%);
+            color: #fef08a;
+        }
+        .pin-gold {
+            background: radial-gradient(circle at 35% 30%, #fde047 0%, #f59e0b 70%, #d97706 100%);
+            color: #451a03;
+        }
+        .pin-silver {
+            background: radial-gradient(circle at 35% 30%, #e2e8f0 0%, #94a3b8 70%, #475569 100%);
+            color: #0f172a;
+        }
+        .pin-purple {
+            background: radial-gradient(circle at 35% 30%, #c084fc 0%, #7c3aed 70%, #5b21b6 100%);
+            color: #fef08a;
+        }
+        /* Batu Loncatan Penghubung Antar Pulau */
+        .step-stone {
+            background: radial-gradient(circle at 30% 30%, #fb923c 0%, #c2410c 75%, #9a3412 100%);
+            border: 2px solid rgba(255,255,255,0.65);
+            border-bottom: 5px solid #7c2d12;
+            border-radius: 50% 45% 52% 48%;
+            box-shadow: 0 4px 8px rgba(3, 105, 161, 0.3);
+        }
+        .island-float-1 { animation: floatSlow 4.2s ease-in-out infinite; }
+        .island-float-2 { animation: floatSlow 4.8s ease-in-out 0.6s infinite; }
+        .island-float-3 { animation: floatSlow 4.5s ease-in-out 1.2s infinite; }
+        @keyframes cloudDrift {
+            0% { transform: translateX(-20px); }
+            50% { transform: translateX(25px); }
+            100% { transform: translateX(-20px); }
+        }
+        .cloud-drift { animation: cloudDrift 9s ease-in-out infinite; }
     </style>
-</head>
-<body class="text-slate-800 antialiased flex flex-col">
-
-    <!-- ================= NAVBAR ================= -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-4 border-sky-100 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-md border-b-4 border-orange-600 group-hover:scale-105 transition">
-                    🧮
-                </div>
-                <div class="text-left">
-                    <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800 leading-none">
-                        Matematika <span class="text-orange-500">Ceria</span>
-                    </h1>
-                    <p class="text-[11px] font-extrabold text-sky-600 tracking-wide uppercase">Belajar TK & SD</p>
-                </div>
-            </button>
-
-            <div class="flex items-center gap-2 sm:gap-3">
-                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3.5 py-1.5 rounded-full shadow-inner">
-                    <span class="text-lg">⭐</span>
-                    <span id="global-stars" class="font-display font-bold text-lg text-amber-600">0</span>
-                </div>
-                <button id="sound-btn" onclick="toggleSound()" title="Suara" class="btn-3d w-11 h-11 rounded-2xl bg-sky-100 hover:bg-sky-200 border-b-4 border-sky-300 flex items-center justify-center text-xl">
-                    🔊
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ================= MAIN CONTAINER ================= -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8">
-
-        <!-- ================= VIEW 1: BERANDA (HOME) ================= -->
+        <!-- ================= VIEW 1: BERANDA (PETA HARTA KARUN PULAU) ================= -->
         <section id="view-home" class="animate-pop">
-            <!-- Hero Banner -->
-            <div class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl border-b-8 border-indigo-700 mb-8 relative overflow-hidden">
-                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="text-center md:text-left max-w-xl">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur text-amber-200 font-extrabold text-xs uppercase tracking-wider mb-3">
-                            ✨ Petualangan Belajar Seru
-                        </span>
-                        <h2 class="font-display font-bold text-3xl sm:text-5xl leading-tight mb-3">
-                            Belajar Jadi Mudah & <span class="text-amber-300">Menyenangkan!</span>
-                        </h2>
-                        <p class="text-sky-100 font-bold text-sm sm:text-base leading-relaxed">
-                            Tersedia materi <b>Matematika SD</b> dan <b>Belajar TK (Membaca & Angka)</b> dengan gambar, suara pelafalan, dan latihan cerita seru!
-                        </p>
-                    </div>
-                    <div class="text-7xl sm:text-8xl float-slow select-none drop-shadow-lg">
-                        🚀
-                    </div>
-                </div>
-                <div class="w-40 h-40 bg-white/10 rounded-full absolute -top-12 -right-10"></div>
-                <div class="w-28 h-28 bg-amber-300/20 rounded-full absolute -bottom-10 left-10"></div>
-            </div>
+            <div class="ocean-map rounded-[2.5rem] border-8 border-white shadow-2xl px-4 py-7 sm:p-8 relative">
+                <!-- Tekstur Ombak & Dekorasi Laut -->
+                <div class="ocean-wave absolute inset-0 pointer-events-none"></div>
+                <div class="cloud-drift absolute top-4 left-4 text-5xl opacity-65 pointer-events-none select-none">☁️</div>
+                <div class="cloud-drift absolute top-14 right-6 text-6xl opacity-60 pointer-events-none select-none" style="animation-delay: -3s;">☁️</div>
+                <div class="absolute bottom-6 left-6 text-3xl opacity-80 pointer-events-none select-none float-slow">⛵</div>
+                <div class="absolute top-1/2 right-4 text-3xl opacity-80 pointer-events-none select-none float-slow" style="animation-delay: -1.5s;">🐬</div>
 
-            <!-- BAGIAN BELAJAR TK -->
-            <div class="mb-8">
-                <div class="flex items-center gap-2 mb-4">
-                    <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-extrabold text-xs uppercase tracking-wider">🧸 Khusus Anak TK</span>
-                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Belajar Membaca & Angka</h3>
+                <!-- Header Peta Petualangan -->
+                <div class="relative z-10 text-center max-w-xl mx-auto mb-8">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/90 text-sky-700 font-extrabold text-xs uppercase tracking-wider shadow-md mb-3">
+                        🗺️ Peta Harta Karun • Pilih Level Pulaumu!
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white drop-shadow-md leading-tight mb-2">
+                        Petualangan <span class="text-amber-300">Pulau Pintar</span>
+                    </h2>
+                    <p class="text-sky-50 font-bold text-sm sm:text-base drop-shadow">
+                        Ikuti batu loncatan dari Pulau 1 hingga Pulau Juara di puncak!
+                    </p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <!-- Kartu Belajar Membaca TK -->
-                    <div class="card-3d bg-gradient-to-br from-fuchsia-500 to-pink-500 rounded-3xl p-6 text-white shadow-xl border-b-8 border-pink-700 flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white/25 flex items-center justify-center text-4xl shrink-0">🔤</div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase mb-1">Vokal & Suku Kata</span>
-                                <h4 class="font-display font-bold text-2xl">Belajar Membaca TK</h4>
-                                <p class="text-pink-100 font-semibold text-sm">
-                                    Kenali huruf vokal A-I-U-E-O berwarna, suku kata B-Z, suara pelafalan, dan latihan cerita bergambar!
-                                </p>
+
+                <!-- JALUR ZIG-ZAG PULAU HARTA KARUN (ATAS = 8 -> BAWAH = 1) -->
+                <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-2">
+
+                    <!-- PULAU 8: PULAU JUARA (PUNCAK) -->
+                    <div class="w-full flex justify-center">
+                        <div class="treasure-island island-float-1 w-full max-w-[310px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center gap-1">
+                                        <div class="level-pin pin-gold">🏆</div>
+                                    </div>
+                                    <span class="absolute top-2 left-4 text-lg select-none">💎</span>
+                                    <span class="absolute top-2 right-4 text-xl select-none">🌳</span>
+                                    <div class="mt-2">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase">Pulau 8 • Puncak</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Juara</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Tantangan campuran semua materi!</p>
+                                        <button onclick="openQuizSetup('campuran', 'singkat')" class="btn-3d w-full py-2 rounded-2xl bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-display font-bold text-sm">🚀 Mulai Tantangan</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <button onclick="openTKReading()" class="btn-3d w-full py-3 rounded-2xl bg-white border-b-4 border-pink-200 text-pink-600 font-display font-bold text-lg">
-                            📖 Buka Belajar Membaca
-                        </button>
                     </div>
 
-                    <!-- Kartu Belajar Angka TK -->
-                    <div class="card-3d bg-gradient-to-br from-teal-500 to-emerald-500 rounded-3xl p-6 text-white shadow-xl border-b-8 border-emerald-700 flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-16 h-16 rounded-2xl bg-white/25 flex items-center justify-center text-4xl shrink-0">🔢</div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase mb-1">Angka 1–10</span>
-                                <h4 class="font-display font-bold text-2xl">Belajar Angka TK</h4>
-                                <p class="text-emerald-50 font-semibold text-sm">
-                                    Visualisasi angka mirip benda/hewan, ketuk benda untuk berhitung suara, & kuis cerita bergambar!
-                                </p>
+                    <!-- Batu Loncatan 8-7 -->
+                    <div class="flex items-center justify-center gap-3 my-1 -translate-x-8">
+                        <div class="step-stone w-9 h-7"></div>
+                        <div class="step-stone w-7 h-5 mt-3"></div>
+                    </div>
+
+                    <!-- PULAU 7: SOAL CERITA (KIRI) -->
+                    <div class="w-full flex justify-center md:justify-start md:pl-4">
+                        <div class="treasure-island island-float-2 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-purple absolute -top-6 left-5">7</div>
+                                    <span class="absolute top-2 right-4 text-xl select-none">💎</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-600 text-white font-black text-[10px] uppercase">Pulau Rahasia</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Soal Cerita</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">20+ cerita petualangan seru!</p>
+                                        <button onclick="openQuizSetup('campuran', 'cerita')" class="btn-3d w-full py-2 rounded-2xl bg-rose-500 border-b-4 border-rose-700 text-white font-display font-bold text-sm">📖 Mulai Cerita</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <button onclick="openTKNumbers()" class="btn-3d w-full py-3 rounded-2xl bg-white border-b-4 border-emerald-200 text-emerald-600 font-display font-bold text-lg">
-                            🦆 Buka Belajar Angka
-                        </button>
                     </div>
-                </div>
-            </div>
 
-            <!-- BAGIAN MATEMATIKA SD -->
-            <div class="flex items-center gap-2 mb-4">
-                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs uppercase tracking-wider">📚 Matematika SD</span>
-                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Materi & Latihan Soal</h3>
-            </div>
+                    <!-- Batu Loncatan 7-6 -->
+                    <div class="flex items-center justify-center gap-3 my-1 translate-x-6">
+                        <div class="step-stone w-7 h-5 mb-2"></div>
+                        <div class="step-stone w-10 h-7"></div>
+                        <div class="step-stone w-7 h-5 mt-3"></div>
+                    </div>
 
-            <!-- Grid 4 Kartu Materi Utama -->
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-3xl mb-4 shadow-md border-b-4 border-orange-500">✖️</div>
-                        <h3 class="font-display font-bold text-xl text-orange-600 mb-1">Perkalian (1-10)</h3>
-                        <p class="text-slate-600 font-semibold text-xs sm:text-sm mb-5">Visualisasi kelompok bintang yang mudah dipahami!</p>
-                    </div>
-                    <div class="flex flex-col gap-2.5">
-                        <button onclick="openTutorial('perkalian')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-amber-100 border-b-4 border-amber-300 text-amber-800 font-extrabold text-sm">📖 Tutorial</button>
-                        <button onclick="openQuizSetup('perkalian')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-orange-500 border-b-4 border-orange-700 text-white font-display font-bold text-base">🎮 Latihan</button>
-                    </div>
-                </div>
-
-                <!-- 2. Pembagian -->
-                <div class="card-3d bg-white rounded-3xl p-5 border-4 border-cyan-200 shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-300 to-sky-500 flex items-center justify-center text-3xl mb-4 shadow-md border-b-4 border-sky-600">➗</div>
-                        <h3 class="font-display font-bold text-xl text-sky-600 mb-1">Pembagian Seru</h3>
-                        <p class="text-slate-600 font-semibold text-xs sm:text-sm mb-5">Simulasi berbagi kue sama rata ke piring lucu!</p>
-                    </div>
-                    <div class="flex flex-col gap-2.5">
-                        <button onclick="openTutorial('pembagian')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-cyan-100 border-b-4 border-cyan-300 text-cyan-800 font-extrabold text-sm">📖 Tutorial</button>
-                        <button onclick="openQuizSetup('pembagian')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-sky-500 border-b-4 border-sky-700 text-white font-display font-bold text-base">🎮 Latihan</button>
-                    </div>
-                </div>
-
-                <!-- 3. Pecahan -->
-                <div class="card-3d bg-white rounded-3xl p-5 border-4 border-emerald-200 shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-500 flex items-center justify-center text-3xl mb-4 shadow-md border-b-4 border-teal-600">🍕</div>
-                        <h3 class="font-display font-bold text-xl text-emerald-600 mb-1">Pecahan Visual</h3>
-                        <p class="text-slate-600 font-semibold text-xs sm:text-sm mb-5">Mainkan potongan pizza SVG untuk paham pecahan!</p>
-                    </div>
-                    <div class="flex flex-col gap-2.5">
-                        <button onclick="openTutorial('pecahan')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-emerald-100 border-b-4 border-emerald-300 text-emerald-800 font-extrabold text-sm">📖 Tutorial</button>
-                        <button onclick="openQuizSetup('pecahan')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold text-base">🎮 Latihan</button>
-                    </div>
-                </div>
-
-                <!-- 4. Puluhan & Ratusan -->
-                <div class="card-3d bg-white rounded-3xl p-5 border-4 border-violet-200 shadow-lg flex flex-col justify-between relative">
-                    <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-amber-400 border-2 border-white text-amber-950 font-black text-[10px] uppercase shadow">Populer</span>
-                    <div>
-                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 to-indigo-500 flex items-center justify-center text-3xl mb-4 shadow-md border-b-4 border-indigo-700">💯</div>
-                        <h3 class="font-display font-bold text-xl text-indigo-600 mb-1 leading-tight">Puluhan & Ratusan</h3>
-                        <p class="text-slate-600 font-semibold text-xs sm:text-sm mb-5">Trik Angka Nol & pecah nilai tempat bertahap!</p>
-                    </div>
-                    <div class="flex flex-col gap-2.5">
-                        <button onclick="openTutorial('perkalian_besar')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-violet-100 border-b-4 border-violet-300 text-violet-800 font-extrabold text-sm flex items-center justify-center gap-1.5">
-                            📖 Belajar Tutorial
-                        </button>
-                        <button onclick="openQuizSetup('perkalian_besar')" class="btn-3d w-full py-2.5 px-3 rounded-2xl bg-indigo-500 border-b-4 border-indigo-700 text-white font-display font-bold text-base flex items-center justify-center gap-1.5">
-                            🎮 Mulai Latihan
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Banner Soal Cerita & Tantangan Campuran -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="bg-gradient-to-r from-rose-500 to-pink-500 rounded-3xl p-6 text-white shadow-xl border-b-8 border-rose-700 flex flex-col justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="text-5xl bg-white/20 rounded-2xl p-2.5 shrink-0">📚</div>
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/25 text-white font-extrabold text-[10px] uppercase mb-1">20+ Cerita</span>
-                            <h3 class="font-display font-bold text-2xl">Mode Soal Cerita Seru</h3>
-                            <p class="text-pink-100 font-semibold text-sm">Pecahkan cerita petualangan sehari-hari: stiker, donat, koin tabungan & pizza!</p>
+                    <!-- PULAU 6: PULUHAN & RATUSAN (KANAN) -->
+                    <div class="w-full flex justify-center md:justify-end md:pr-4">
+                        <div class="treasure-island island-float-3 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-silver absolute -top-6 right-5">6</div>
+                                    <span class="absolute top-2 left-4 text-xl select-none">🪨</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-black text-[10px] uppercase">Level SD</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Ratusan</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Trik nol & nilai tempat!</p>
+                                        <div class="flex gap-2">
+                                            <button onclick="openTutorial('perkalian_besar')" class="btn-3d flex-1 py-1.5 rounded-xl bg-amber-100 border-b-4 border-amber-300 text-amber-900 font-extrabold text-xs">📖 Belajar</button>
+                                            <button onclick="openQuizSetup('perkalian_besar')" class="btn-3d flex-1 py-1.5 rounded-xl bg-indigo-500 border-b-4 border-indigo-700 text-white font-display font-bold text-xs">🎮 Main</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <button onclick="openQuizSetup('campuran', 'cerita')" class="btn-3d w-full py-3 rounded-2xl bg-white border-b-4 border-pink-200 text-rose-600 font-display font-bold text-lg">📖 Mainkan Soal Cerita</button>
-                </div>
 
-                <div class="bg-gradient-to-r from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl border-b-8 border-orange-700 flex flex-col justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="text-5xl bg-white/25 rounded-2xl p-2.5 shrink-0">🏆</div>
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/25 text-white font-extrabold text-[10px] uppercase mb-1">Uji Kemampuan</span>
-                            <h3 class="font-display font-bold text-2xl">Tantangan Campuran</h3>
-                            <p class="text-amber-50 font-semibold text-sm">Gabungan semua materi matematika untuk menjadi Juara!</p>
+                    <!-- Batu Loncatan 6-5 -->
+                    <div class="flex items-center justify-center gap-3 my-1 -translate-x-4">
+                        <div class="step-stone w-10 h-7"></div>
+                        <div class="step-stone w-7 h-6 mt-2"></div>
+                    </div>
+
+                    <!-- PULAU 5: PECAHAN (KIRI) -->
+                    <div class="w-full flex justify-center md:justify-start md:pl-6">
+                        <div class="treasure-island island-float-1 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-silver absolute -top-6 left-5">5</div>
+                                    <span class="absolute top-2 right-5 text-xl select-none">🍕</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-600 text-white font-black text-[10px] uppercase">Level SD</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Pecahan</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Potongan pizza visual!</p>
+                                        <div class="flex gap-2">
+                                            <button onclick="openTutorial('pecahan')" class="btn-3d flex-1 py-1.5 rounded-xl bg-amber-100 border-b-4 border-amber-300 text-amber-900 font-extrabold text-xs">📖 Belajar</button>
+                                            <button onclick="openQuizSetup('pecahan')" class="btn-3d flex-1 py-1.5 rounded-xl bg-teal-500 border-b-4 border-teal-700 text-white font-display font-bold text-xs">🎮 Main</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <button onclick="openQuizSetup('campuran', 'singkat')" class="btn-3d w-full py-3 rounded-2xl bg-white border-b-4 border-amber-200 text-orange-600 font-display font-bold text-lg">🚀 Mulai Tantangan</button>
+
+                    <!-- Batu Loncatan 5-4 -->
+                    <div class="flex items-center justify-center gap-3 my-1 translate-x-4">
+                        <div class="step-stone w-7 h-5"></div>
+                        <div class="step-stone w-9 h-7 mt-2"></div>
+                    </div>
+
+                    <!-- PULAU 4: PEMBAGIAN (KANAN) -->
+                    <div class="w-full flex justify-center md:justify-end md:pr-6">
+                        <div class="treasure-island island-float-2 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-silver absolute -top-6 right-5">4</div>
+                                    <span class="absolute top-2 left-5 text-xl select-none">🧁</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-black text-[10px] uppercase">Level SD</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Pembagian</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Berbagi kue sama rata!</p>
+                                        <div class="flex gap-2">
+                                            <button onclick="openTutorial('pembagian')" class="btn-3d flex-1 py-1.5 rounded-xl bg-amber-100 border-b-4 border-amber-300 text-amber-900 font-extrabold text-xs">📖 Belajar</button>
+                                            <button onclick="openQuizSetup('pembagian')" class="btn-3d flex-1 py-1.5 rounded-xl bg-sky-500 border-b-4 border-sky-700 text-white font-display font-bold text-xs">🎮 Main</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batu Loncatan 4-3 -->
+                    <div class="flex items-center justify-center gap-3 my-1 -translate-x-6">
+                        <div class="step-stone w-10 h-7"></div>
+                        <div class="step-stone w-7 h-5 mt-3"></div>
+                    </div>
+
+                    <!-- PULAU 3: PERKALIAN (KIRI) -->
+                    <div class="w-full flex justify-center md:justify-start md:pl-4">
+                        <div class="treasure-island island-float-3 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-red absolute -top-6 left-5">3</div>
+                                    <span class="absolute top-2 right-4 text-xl select-none">💎</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-black text-[10px] uppercase">Level SD</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Perkalian</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Kelompok bintang 1–10!</p>
+                                        <div class="flex gap-2">
+                                            <button onclick="openTutorial('perkalian')" class="btn-3d flex-1 py-1.5 rounded-xl bg-amber-100 border-b-4 border-amber-300 text-amber-900 font-extrabold text-xs">📖 Belajar</button>
+                                            <button onclick="openQuizSetup('perkalian')" class="btn-3d flex-1 py-1.5 rounded-xl bg-orange-500 border-b-4 border-orange-700 text-white font-display font-bold text-xs">🎮 Main</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batu Loncatan 3-2 -->
+                    <div class="flex items-center justify-center gap-3 my-1 translate-x-6">
+                        <div class="step-stone w-7 h-5"></div>
+                        <div class="step-stone w-9 h-7 mt-2"></div>
+                        <div class="step-stone w-6 h-5 mt-4"></div>
+                    </div>
+
+                    <!-- PULAU 2: ANGKA TK 1-10 (KANAN) -->
+                    <div class="w-full flex justify-center md:justify-end md:pr-4">
+                        <div class="treasure-island island-float-1 w-full max-w-[285px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-red absolute -top-6 right-5">2</div>
+                                    <span class="absolute top-2 left-4 text-xl select-none">🦆</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[10px] uppercase">Anak TK</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Angka 1–10</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Bentuk mirip hewan & berhitung!</p>
+                                        <button onclick="openTKNumbers()" class="btn-3d w-full py-2 rounded-2xl bg-white border-b-4 border-emerald-200 text-emerald-600 font-display font-bold text-sm">🚀 Jelajahi Pulau</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batu Loncatan 2-1 -->
+                    <div class="flex items-center justify-center gap-3 my-1 -translate-x-4">
+                        <div class="step-stone w-8 h-6"></div>
+                        <div class="step-stone w-10 h-7 mt-2"></div>
+                    </div>
+
+                    <!-- PULAU 1: MEMBACA TK (START - KIRI BAWAH) -->
+                    <div class="w-full flex justify-center md:justify-start md:pl-4 pb-2">
+                        <div class="treasure-island island-float-2 w-full max-w-[295px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center">
+                                    <div class="level-pin pin-red absolute -top-6 right-5">1</div>
+                                    <span class="absolute top-2 left-4 text-xl select-none">🌳</span>
+                                    <span class="absolute bottom-2 right-4 text-lg select-none">💎</span>
+                                    <div class="mt-1">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-black text-[10px] uppercase">Start • Anak TK</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Membaca</h3>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Vokal A-I-U-E-O & suku kata B-Z!</p>
+                                        <button onclick="openTKReading()" class="btn-3d w-full py-2 rounded-2xl bg-white border-b-4 border-pink-200 text-pink-600 font-display font-bold text-sm">🚀 Mulai Petualangan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
