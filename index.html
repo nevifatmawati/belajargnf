@@ -152,6 +152,86 @@
             100% { transform: translateX(-20px); }
         }
         .cloud-drift { animation: cloudDrift 9s ease-in-out infinite; }
+
+        /* ================= GAYA GAME SNIPER BIDIK HEWAN ================= */
+        .sniper-arena {
+            cursor: crosshair;
+            background: radial-gradient(circle at 50% 35%, #dcfce7 0%, #86efac 55%, #4ade80 100%);
+            border: 4px solid #15803d;
+            position: relative;
+            overflow: hidden;
+        }
+        .sniper-target {
+            cursor: crosshair;
+            position: relative;
+            border-radius: 2rem;
+            aspect-ratio: 1 / 1;
+            max-width: 175px;
+            width: 100%;
+            margin: 0 auto;
+            background: radial-gradient(circle at 50% 45%, #fef9c3 0%, #fde047 55%, #f59e0b 100%);
+            border: 4px solid #b45309;
+            box-shadow: 0 8px 0 0 rgba(120, 53, 15, 0.35), 0 12px 20px rgba(0, 0, 0, 0.22);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease, box-shadow 0.16s ease;
+            overflow: hidden;
+        }
+        .sniper-target:hover:not(:disabled) {
+            transform: scale(1.09);
+            filter: brightness(1.05);
+            box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.65), 0 10px 22px rgba(0, 0, 0, 0.28);
+        }
+        .sniper-target:hover:not(:disabled) {
+            transform: scale(1.09);
+            filter: brightness(1.05);
+            box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.55), 0 10px 22px rgba(0, 0, 0, 0.28);
+        }
+        .sniper-target::before,
+        .sniper-target::after {
+            content: '';
+            position: absolute;
+            background: rgba(220, 38, 38, 0.45);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+        .sniper-target::before {
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+        .sniper-target::after {
+            top: 50%;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            transform: translateY(-50%);
+        }
+        .sniper-target:hover:not(:disabled)::before,
+        .sniper-target:hover:not(:disabled)::after {
+            opacity: 1;
+        }
+        .sniper-animal-bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6.2rem;
+            opacity: 0.92;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+            pointer-events: none;
+            user-select: none;
+        }
+        @keyframes sniperShotFlash {
+            0% { transform: scale(1); filter: brightness(2.2); }
+            40% { transform: scale(0.92); filter: brightness(1.4); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+        .shot-hit {
+            animation: sniperShotFlash 0.35s ease-out;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased">
@@ -518,9 +598,10 @@
                 </div>
                 <div class="mb-5 text-left">
                     <label class="block font-display font-bold text-base text-slate-700 mb-2">2. Tingkat Kesulitan</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="selectDifficulty('mudah')" id="diff-mudah" class="btn-3d py-3 px-3 rounded-2xl border-b-4 font-extrabold text-sm sm:text-base">🌱 Mudah</button>
-                        <button onclick="selectDifficulty('sedang')" id="diff-sedang" class="btn-3d py-3 px-3 rounded-2xl border-b-4 font-extrabold text-sm sm:text-base">🔥 Sedang</button>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <button onclick="selectDifficulty('mudah')" id="diff-mudah" class="btn-3d py-3 px-2 rounded-2xl border-b-4 font-extrabold text-sm sm:text-base">🌱 Mudah</button>
+                        <button onclick="selectDifficulty('sedang')" id="diff-sedang" class="btn-3d py-3 px-2 rounded-2xl border-b-4 font-extrabold text-sm sm:text-base">⚡ Sedang</button>
+                        <button onclick="selectDifficulty('sulit')" id="diff-sulit" class="btn-3d py-3 px-2 rounded-2xl border-b-4 font-extrabold text-sm sm:text-base">🔥 Sulit</button>
                     </div>
                 </div>
                 <div class="mb-7 text-left">
@@ -567,7 +648,12 @@
                 </div>
                 <div id="quiz-hint-box" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold text-sm text-left animate-pop"></div>
                 <div id="quiz-question-area" class="my-6 flex flex-col items-center justify-center min-h-[110px]"></div>
-                <div id="quiz-options" class="grid grid-cols-2 gap-3.5 sm:gap-4 mt-6"></div>
+                <div class="sniper-arena rounded-[2rem] p-5 sm:p-6 mt-4 shadow-inner">
+                    <div class="text-xs font-black uppercase tracking-wider text-emerald-950 bg-white/80 inline-block px-3.5 py-1 rounded-full mb-4 shadow-sm">
+                        🎯 Bidik & Tembak Target Jawaban yang Benar!
+                    </div>
+                    <div id="quiz-options" class="grid grid-cols-2 gap-4 sm:gap-6 items-center justify-items-center"></div>
+                </div>
                 <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-left animate-pop"></div>
                 <div class="flex items-center justify-between gap-3 mt-5">
                     <button id="quiz-prev-btn" onclick="prevQuestion()" class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold text-base sm:text-lg disabled:opacity-40 disabled:cursor-not-allowed">← Sebelumnya</button>
@@ -791,6 +877,34 @@
                 } else if (type === 'pop') {
                     playNote(440, 0, 0.06, 'sine', 0.12);
                     playNote(660, 0.04, 0.08, 'sine', 0.1);
+                } else if (type === 'shot') {
+                    // Efek suara letusan tembakan sniper (noise burst + bass punch)
+                    const bufferSize = Math.floor(audioCtx.sampleRate * 0.18);
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.035));
+                    }
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+                    const noiseGain = audioCtx.createGain();
+                    noiseGain.gain.setValueAtTime(0.35, now);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    noise.connect(noiseGain);
+                    noiseGain.connect(audioCtx.destination);
+                    noise.start(now);
+
+                    const bass = audioCtx.createOscillator();
+                    const bassGain = audioCtx.createGain();
+                    bass.type = 'sawtooth';
+                    bass.frequency.setValueAtTime(190, now);
+                    bass.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                    bassGain.gain.setValueAtTime(0.28, now);
+                    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    bass.connect(bassGain);
+                    bassGain.connect(audioCtx.destination);
+                    bass.start(now);
+                    bass.stop(now + 0.17);
                 }
             } catch (e) {}
         }
@@ -1677,7 +1791,13 @@
                 : 'btn-3d py-3 px-3 rounded-2xl border-b-4 border-slate-200 bg-slate-50 text-slate-600 font-extrabold text-sm sm:text-base';
         }
         function selectQuizMode(m) { playTone('click'); state.quizMode = m; setBtnActive('mode-singkat', m === 'singkat', 'border-sky-600 bg-sky-100 text-sky-800'); setBtnActive('mode-cerita', m === 'cerita', 'border-rose-500 bg-rose-100 text-rose-800'); }
-        function selectDifficulty(d) { playTone('click'); state.difficulty = d; setBtnActive('diff-mudah', d === 'mudah', 'border-emerald-600 bg-emerald-100 text-emerald-800'); setBtnActive('diff-sedang', d === 'sedang', 'border-orange-500 bg-orange-100 text-orange-800'); }
+        function selectDifficulty(d) {
+            playTone('click');
+            state.difficulty = d;
+            setBtnActive('diff-mudah', d === 'mudah', 'border-emerald-600 bg-emerald-100 text-emerald-800');
+            setBtnActive('diff-sedang', d === 'sedang', 'border-orange-500 bg-orange-100 text-orange-800');
+            setBtnActive('diff-sulit', d === 'sulit', 'border-rose-600 bg-rose-100 text-rose-800');
+        }
         function selectQuestionCount(c) { playTone('click'); state.questionCount = c; setBtnActive('count-5', c === 5, 'border-indigo-600 bg-indigo-100 text-indigo-800'); setBtnActive('count-10', c === 10, 'border-indigo-600 bg-indigo-100 text-indigo-800'); }
 
         function buildNumericOptions(ans, step = 1) {
@@ -1689,7 +1809,9 @@
         function generateStoryQuestion(topic, diff) {
             const name = ['Dina', 'Budi', 'Siti', 'Raka', 'Alya', 'Reno', 'Lani', 'Fajar'][randInt(0, 7)];
             if (topic === 'perkalian') {
-                const a = diff === 'mudah' ? randInt(2, 5) : randInt(4, 9), b = diff === 'mudah' ? randInt(2, 6) : randInt(4, 9), ans = a * b;
+                const a = diff === 'mudah' ? randInt(2, 5) : diff === 'sedang' ? randInt(4, 9) : randInt(7, 12);
+                const b = diff === 'mudah' ? randInt(2, 6) : diff === 'sedang' ? randInt(4, 9) : randInt(7, 12);
+                const ans = a * b;
                 const list = [
                     `⭐ ${name} membeli <b>${a} bungkus</b> stiker. Tiap bungkus berisi <b>${b} stiker</b>. Berapa semua stiker ${name}?`,
                     `🧁 Ibu menata <b>${a} piring</b> kue. Tiap piring berisi <b>${b} kue</b>. Berapa total kue ibu?`,
@@ -1700,7 +1822,9 @@
                 return { topic: 'Cerita Perkalian', html: `<div class="text-left bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 font-bold text-base sm:text-lg">${list[randInt(0, 4)]}</div>`, hint: `Kalikan <b>${a} × ${b}</b>.`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 2) };
             }
             if (topic === 'perkalian_besar') {
-                const a = randInt(2, 8) * 10, b = randInt(2, 5), ans = a * b;
+                const a = diff === 'sulit' ? randInt(12, 25) * 10 : randInt(2, 8) * 10;
+                const b = diff === 'sulit' ? randInt(4, 9) : randInt(2, 5);
+                const ans = a * b;
                 const list = [
                     `🪙 ${name} menabung <b>${a} koin</b> tiap minggu selama <b>${b} minggu</b>. Berapa total koinnya?`,
                     `📦 Ada <b>${b} kotak</b> pensil. Tiap kotak berisi <b>${a} pensil</b>. Berapa semua pensil?`,
@@ -1711,7 +1835,9 @@
                 return { topic: 'Cerita Puluhan', html: `<div class="text-left bg-violet-50 border-2 border-violet-200 rounded-2xl p-5 font-bold text-base sm:text-lg">${list[randInt(0, 4)]}</div>`, hint: `Trik Nol: <b>${a/10} × ${b} = ${(a/10)*b}</b>, lalu tambah <b>0</b>!`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 10) };
             }
             if (topic === 'pembagian') {
-                const b = diff === 'mudah' ? randInt(2, 5) : randInt(3, 8), ans = diff === 'mudah' ? randInt(2, 6) : randInt(3, 9), a = b * ans;
+                const b = diff === 'mudah' ? randInt(2, 5) : diff === 'sedang' ? randInt(3, 8) : randInt(6, 12);
+                const ans = diff === 'mudah' ? randInt(2, 6) : diff === 'sedang' ? randInt(3, 9) : randInt(7, 12);
+                const a = b * ans;
                 const list = [
                     `🍩 ${name} membagi <b>${a} donat</b> sama rata kepada <b>${b} teman</b>. Berapa donat tiap teman?`,
                     `🍬 Ibu membagi <b>${a} permen</b> adil ke <b>${b} toples</b>. Berapa permen tiap toples?`,
@@ -1738,30 +1864,52 @@
             if (topic === 'campuran') topic = ['perkalian', 'pembagian', 'pecahan', 'perkalian_besar'][randInt(0, 3)];
             if (state.quizMode === 'cerita') return generateStoryQuestion(topic, diff);
             if (topic === 'perkalian') {
-                const a = diff === 'mudah' ? randInt(2, 5) : randInt(4, 9), b = diff === 'mudah' ? randInt(2, 6) : randInt(4, 9), ans = a * b;
+                const a = diff === 'mudah' ? randInt(2, 5) : diff === 'sedang' ? randInt(4, 9) : randInt(7, 12);
+                const b = diff === 'mudah' ? randInt(2, 6) : diff === 'sedang' ? randInt(4, 9) : randInt(7, 12);
+                const ans = a * b;
                 return { topic: 'Perkalian', html: `<div class="font-display font-bold text-5xl sm:text-6xl text-orange-500">${a} × ${b} = ?</div>`, hint: `Jumlahkan <b>${b}</b> sebanyak <b>${a}</b> kali.`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 2) };
             }
             if (topic === 'pembagian') {
-                const b = diff === 'mudah' ? randInt(2, 5) : randInt(3, 9), ans = diff === 'mudah' ? randInt(2, 6) : randInt(3, 9), a = b * ans;
+                const b = diff === 'mudah' ? randInt(2, 5) : diff === 'sedang' ? randInt(3, 9) : randInt(6, 12);
+                const ans = diff === 'mudah' ? randInt(2, 6) : diff === 'sedang' ? randInt(3, 9) : randInt(7, 12);
+                const a = b * ans;
                 return { topic: 'Pembagian', html: `<div class="font-display font-bold text-5xl sm:text-6xl text-sky-500">${a} ÷ ${b} = ?</div>`, hint: `<b>${b}</b> dikali berapa = <b>${a}</b>?`, explanation: `${b} × ${ans} = ${a}, maka hasilnya ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 1) };
             }
             if (topic === 'perkalian_besar') {
                 if (diff === 'mudah') {
                     const a = randInt(2, 9) * 10, b = randInt(2, 6), ans = a * b;
                     return { topic: 'Puluhan', html: `<div class="font-display font-bold text-5xl sm:text-6xl text-indigo-600">${a} × ${b} = ?</div>`, hint: `Trik Nol: <b>${a/10} × ${b} = ${(a/10)*b}</b> + angka <b>0</b>!`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 10) };
-                } else {
+                } else if (diff === 'sedang') {
                     const h = randInt(1, 3), t = randInt(1, 4), o = randInt(1, 4), b = randInt(2, 4), a = h * 100 + t * 10 + o, ans = a * b;
                     return { topic: 'Ratusan', html: `<div class="font-display font-bold text-5xl sm:text-6xl text-indigo-600">${a} × ${b} = ?</div>`, hint: `Pecah <b>${a}</b> = ${h*100} + ${t*10} + ${o}.`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 20) };
+                } else {
+                    const h = randInt(2, 6), t = randInt(3, 9), o = randInt(2, 9), b = randInt(4, 9), a = h * 100 + t * 10 + o, ans = a * b;
+                    return { topic: 'Ratusan', html: `<div class="font-display font-bold text-5xl sm:text-6xl text-indigo-600">${a} × ${b} = ?</div>`, hint: `Pecah <b>${a}</b> = ${h*100} + ${t*10} + ${o}, lalu kalikan masing-masing dengan <b>${b}</b>.`, explanation: `${a} × ${b} = ${ans}.`, answer: String(ans), options: buildNumericOptions(ans, 20) };
                 }
             }
-            const den = diff === 'mudah' ? [2, 3, 4][randInt(0, 2)] : [4, 5, 6, 8][randInt(0, 3)], num = randInt(1, den - 1);
+            const den = diff === 'mudah' ? [2, 3, 4][randInt(0, 2)] : diff === 'sedang' ? [4, 5, 6, 8][randInt(0, 3)] : [6, 8, 10, 12][randInt(0, 3)], num = randInt(1, den - 1);
             const opts = new Set([`${num}/${den}`]);
-            while (opts.size < 4) { const wn = randInt(1, den); if (wn !== num) opts.add(`${wn}/${den}`); }
-            return { topic: 'Pecahan', html: `<div class="flex flex-col items-center gap-2">${createPizzaSVG(num, den, 150)}<div class="font-bold text-slate-600 text-sm">Berapa pecahan pizza yang berwarna?</div></div>`, hint: `Potong berwarna = angka atas (${num}), total = angka bawah (${den}).`, explanation: `Ada ${num} dari ${den} potong pizza.`, answer: `${num}/${den}`, options: shuffle([...opts].map(v => { const [n, d] = v.split('/'); return { label: fracHTML(n, d, 'text-2xl'), value: v }; })) };
+            while (opts.size < 4) {
+                const wn = randInt(1, den - 1);
+                if (wn !== num) opts.add(`${wn}/${den}`);
+                else {
+                    const wd = [2, 3, 4, 5, 6, 8, 10, 12][randInt(0, 7)];
+                    if (wd !== den) opts.add(`${num}/${wd}`);
+                }
+            }
+            return {
+                topic: 'Pecahan',
+                html: `<div class="flex flex-col items-center gap-3">${createPizzaSVG(num, den, 175)}<div class="font-bold text-slate-700 text-base">Berapa pecahan bagian pizza yang berwarna <b>oranye</b>?</div></div>`,
+                hint: `Hitung potongan <b>oranye</b> (atas), dibagi <b>total semua potongan</b> (bawah).`,
+                explanation: `Ada ${num} potongan oranye dari total ${den} potongan, jadi pecahannya ${num}/${den}.`,
+                answer: `${num}/${den}`,
+                options: shuffle([...opts].map(v => { const [n, d] = v.split('/'); return { label: fracHTML(n, d, 'text-2xl'), value: v }; }))
+            };
         }
 
         function startQuiz() {
             playTone('click');
+            if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
             state.questions = Array.from({ length: state.questionCount }, () => generateQuestion(state.topic, state.difficulty));
             state.currentIndex = 0; state.score = 0; state.correctCount = 0; state.streak = 0; state.lives = 3;
             showView('view-quiz'); renderQuestion();
@@ -1789,10 +1937,16 @@
                 nextBtn.textContent = state.currentIndex >= state.questionCount - 1 ? 'Lihat Hasil →' : 'Berikutnya →';
             }
             const div = document.getElementById('quiz-options'); div.innerHTML = '';
-            q.options.forEach(opt => {
+            const sniperAnimals = shuffle(['🦁', '🐯', '🐻', '🐼', '🦊', '🐰', '🐸', '🐵', '🐘', '🦒', '🦓', '🐨']);
+            q.options.forEach((opt, i) => {
+                const animal = sniperAnimals[i % sniperAnimals.length];
                 const btn = document.createElement('button');
-                btn.className = 'btn-3d py-4 px-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-b-4 border-slate-200 font-display font-bold text-2xl sm:text-3xl text-slate-700 flex items-center justify-center min-h-[78px]';
-                btn.innerHTML = opt.label;
+                btn.className = 'sniper-target flex flex-col items-center justify-center p-2 font-display font-bold text-slate-900';
+                btn.innerHTML = `
+                    <span class="sniper-animal-bg">${animal}</span>
+                    <span class="relative z-10 text-2xl sm:text-3xl drop-shadow-[0_2px_4px_rgba(255,255,255,0.95)] bg-white/75 rounded-2xl px-3 py-1 border border-white/80">${opt.label}</span>
+                    <span class="relative z-10 mt-1 text-[10px] font-black uppercase tracking-wide text-rose-700 bg-white/85 px-2 py-0.5 rounded-full">🎯 Bidik</span>
+                `;
                 btn.onclick = () => selectAnswer(opt.value, btn);
                 div.appendChild(btn);
             });
@@ -1815,24 +1969,28 @@
             const q = state.questions[state.currentIndex], ok = val === q.answer, fb = document.getElementById('quiz-feedback');
             recordAttempt(q.topic, ok);
             document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = true);
+            btnEl.classList.add('shot-hit');
             if (ok) {
-                playTone('correct'); spawnConfetti(22); state.score += 10; state.correctCount++; state.streak++; addGlobalStar(1);
-                btnEl.className = 'btn-3d py-4 px-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-2xl sm:text-3xl text-emerald-800 flex items-center justify-center min-h-[78px]';
+                playTone('shot');
+                setTimeout(() => speakID('Hore benar!'), 180);
+                spawnConfetti(22); state.score += 10; state.correctCount++; state.streak++; addGlobalStar(1);
+                btnEl.style.boxShadow = '0 0 0 6px #10b981, 0 10px 22px rgba(0,0,0,0.28)';
                 fb.className = 'mt-6 p-4 rounded-2xl text-left bg-emerald-50 border-2 border-emerald-300 text-emerald-900 animate-pop';
-                fb.innerHTML = `<div class="font-display font-bold text-lg text-emerald-700">🎉 Hebat! Jawabanmu Benar!</div><div class="text-sm font-bold mt-0.5">${q.explanation}</div>`;
+                fb.innerHTML = `<div class="font-display font-bold text-lg text-emerald-700">🎯 Hore Benar! Tembakanmu Tepat Sasaran!</div><div class="text-sm font-bold mt-0.5">${q.explanation}</div>`;
             } else {
                 playTone('wrong');
+                speakID('Coba lagi!');
                 state.streak = 0;
                 if (state.lives > 0) state.lives--;
-                btnEl.className = 'btn-3d py-4 px-4 rounded-2xl bg-rose-100 border-2 border-b-4 border-rose-500 font-display font-bold text-2xl sm:text-3xl text-rose-800 flex items-center justify-center min-h-[78px]';
+                btnEl.style.boxShadow = '0 0 0 6px #f43f5e, 0 10px 22px rgba(0,0,0,0.28)';
                 fb.className = 'mt-6 p-4 rounded-2xl text-left bg-rose-50 border-2 border-rose-300 text-rose-900 animate-pop';
-                fb.innerHTML = `<div class="font-display font-bold text-lg text-rose-700">💪 Belum tepat, tetap semangat!</div><div class="text-sm font-bold mt-0.5">Jawaban benar: <b>${q.answer}</b>. ${q.explanation}</div>`;
+                fb.innerHTML = `<div class="font-display font-bold text-lg text-rose-700">💥 Coba lagi! Meleset sedikit!</div><div class="text-sm font-bold mt-0.5">Jawaban benar: <b>${q.answer}</b>. ${q.explanation}</div>`;
             }
             updateQuizHeader();
             fb.classList.remove('hidden');
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.classList.remove('hidden');
-            autoNextTimer = setTimeout(() => { nextQuestion(); }, 1800);
+            autoNextTimer = setTimeout(() => { nextQuestion(); }, 2000);
         }
 
         function nextQuestion() {
