@@ -730,6 +730,13 @@
                     playNote(659.25, 0.12, 0.12, 'triangle', 0.16);
                     playNote(783.99, 0.24, 0.12, 'triangle', 0.16);
                     playNote(1046.5, 0.36, 0.4, 'triangle', 0.2);
+                } else if (type === 'magic') {
+                    playNote(659.25, 0, 0.08, 'sine', 0.14);
+                    playNote(880.00, 0.07, 0.08, 'sine', 0.14);
+                    playNote(1174.66, 0.14, 0.22, 'sine', 0.16);
+                } else if (type === 'pop') {
+                    playNote(440, 0, 0.06, 'sine', 0.12);
+                    playNote(660, 0.04, 0.08, 'sine', 0.1);
                 }
             } catch (e) {}
         }
@@ -771,7 +778,8 @@
 
         function addGlobalStar(n = 1) {
             state.totalStars += n;
-            document.getElementById('global-stars').textContent = state.totalStars;
+            const el = document.getElementById('global-stars');
+            if (el) el.textContent = state.totalStars;
         }
 
         function showView(viewId) {
@@ -1209,7 +1217,27 @@
                         </div>
                     </div>
                     <div id="tut-mul-visual" class="flex flex-wrap justify-center gap-4 p-4 bg-orange-50/60 rounded-2xl border-2 border-dashed border-orange-200"></div>
-                    <div id="tut-mul-formula" class="text-center p-4 bg-white rounded-2xl border-4 border-orange-300 font-display font-bold text-2xl sm:text-3xl text-slate-800 shadow-sm"></div>`;
+                    <div id="tut-mul-formula" class="text-center p-4 bg-white rounded-2xl border-4 border-orange-300 font-display font-bold text-2xl sm:text-3xl text-slate-800 shadow-sm"></div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h3 class="font-display font-bold text-xl text-amber-800">⚡ Trik Cepat Perkalian!</h3>
+                            <button onclick="playTone('magic'); speakID('Trik cepat perkalian. Untuk angka sembilan, pakai jari tangan. Untuk angka empat, kali dua lalu kali dua lagi. Untuk angka lima, bagi dua lalu tambah nol.')" class="btn-3d px-3.5 py-1.5 rounded-xl bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-extrabold text-xs">🔊 Dengarkan Trik</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-bold text-slate-700">
+                            <button onclick="playTone('pop'); speakID('Trik angka sembilan: tekuk jari sesuai pengali.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition">
+                                <div class="text-orange-600 font-display text-base mb-1">🖐️ Trik Jari (×9)</div>
+                                <div>Contoh <b>9 × 3</b>: Tekuk jari ke-3 → kiri <b>2</b>, kanan <b>7</b> = <b>27</b>!</div>
+                            </button>
+                            <button onclick="playTone('pop'); speakID('Trik angka empat: kalikan dua, lalu kalikan dua lagi.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition">
+                                <div class="text-orange-600 font-display text-base mb-1">✌️ Lipat Ganda (×4)</div>
+                                <div>Contoh <b>6 × 4</b>: 6×2 = <b>12</b>, lalu 12×2 = <b>24</b>!</div>
+                            </button>
+                            <button onclick="playTone('pop'); speakID('Trik angka lima: bagi dua lalu tambahkan angka nol.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-amber-200 hover:border-amber-400 transition">
+                                <div class="text-orange-600 font-display text-base mb-1">✋ Trik Cepat (×5)</div>
+                                <div>Contoh <b>8 × 5</b>: 8÷2 = <b>4</b>, tambah nol → <b>40</b>!</div>
+                            </button>
+                        </div>
+                    </div>`;
                 renderTutMul();
             } else if (topic === 'pembagian') {
                 header.className = 'p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-cyan-500 to-sky-600';
@@ -1235,7 +1263,27 @@
                         </div>
                     </div>
                     <div id="tut-div-visual" class="flex flex-wrap justify-center gap-4 p-4 bg-cyan-50/60 rounded-2xl border-2 border-dashed border-cyan-200"></div>
-                    <div id="tut-div-formula" class="text-center p-4 bg-white rounded-2xl border-4 border-sky-300 font-display font-bold text-2xl sm:text-3xl text-slate-800 shadow-sm"></div>`;
+                    <div id="tut-div-formula" class="text-center p-4 bg-white rounded-2xl border-4 border-sky-300 font-display font-bold text-2xl sm:text-3xl text-slate-800 shadow-sm"></div>
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h3 class="font-display font-bold text-xl text-sky-800">⚡ Trik Cepat Pembagian!</h3>
+                            <button onclick="playTone('magic'); speakID('Trik cepat pembagian. Pertama, balik jadi perkalian. Kedua, bagi empat itu sama dengan bagi dua lalu bagi dua lagi. Ketiga, bagi lima itu kali dua lalu coret nol.')" class="btn-3d px-3.5 py-1.5 rounded-xl bg-sky-500 border-b-4 border-sky-700 text-white font-extrabold text-xs">🔊 Dengarkan Trik</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-bold text-slate-700">
+                            <button onclick="playTone('pop'); speakID('Balik jadi perkalian: dua puluh bagi empat artinya empat kali berapa sama dengan dua puluh.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-sky-200 hover:border-sky-400 transition">
+                                <div class="text-sky-600 font-display text-base mb-1">🔄 Balik ke Kali</div>
+                                <div><b>20 ÷ 4</b> = pikirkan 4 × <b>?</b> = 20 → jawabannya <b>5</b>!</div>
+                            </button>
+                            <button onclick="playTone('pop'); speakID('Bagi empat sama dengan dibagi dua lalu dibagi dua lagi.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-sky-200 hover:border-sky-400 transition">
+                                <div class="text-sky-600 font-display text-base mb-1">✂️ Bagi 2 Dua Kali (÷4)</div>
+                                <div><b>24 ÷ 4</b>: 24÷2 = <b>12</b>, lalu 12÷2 = <b>6</b>!</div>
+                            </button>
+                            <button onclick="playTone('pop'); speakID('Bagi lima: kalikan dua lalu coret satu angka nol di belakang.')" class="text-left bg-white p-3.5 rounded-2xl border-2 border-sky-200 hover:border-sky-400 transition">
+                                <div class="text-sky-600 font-display text-base mb-1">⚡ Trik Bagi 5 (÷5)</div>
+                                <div><b>30 ÷ 5</b>: 30×2 = 60, coret 0 → <b>6</b>!</div>
+                            </button>
+                        </div>
+                    </div>`;
                 renderTutDiv();
             } else if (topic === 'pecahan') {
                 header.className = 'p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-emerald-500 to-teal-600';
@@ -1253,6 +1301,30 @@
                                 <input type="range" min="2" max="8" value="${tutFracDen}" id="tut-frac-den-slider" oninput="changeTutFrac('d', this.value)" class="w-full accent-emerald-500 cursor-pointer">
                             </div>
                             <div id="tut-frac-readout" class="bg-white rounded-2xl p-4 border-4 border-emerald-300 text-center"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display font-bold text-lg text-amber-800">✖️ Perkalian Pecahan</h3>
+                                <button onclick="playTone('magic'); speakID('Perkalian pecahan sangat mudah! Cukup kalikan atas dengan atas, lalu bawah dengan bawah.')" class="btn-3d px-3 py-1 rounded-xl bg-amber-400 border-b-2 border-amber-600 text-amber-950 font-extrabold text-xs">🔊 Trik</button>
+                            </div>
+                            <p class="text-xs font-bold text-slate-600">Trik Cepat: <b>Atas × Atas</b> dan <b>Bawah × Bawah</b>!</p>
+                            <div class="bg-white rounded-2xl p-3 border-2 border-amber-200 flex items-center justify-center gap-2 text-amber-700">
+                                ${fracHTML(2,3,'text-xl')} <span class="font-display font-bold text-xl">×</span> ${fracHTML(1,4,'text-xl')} <span class="font-display font-bold text-xl">=</span> ${fracHTML('2×1','3×4','text-lg')} <span class="font-display font-bold text-xl">=</span> ${fracHTML(2,12,'text-xl')}
+                            </div>
+                            <div class="text-xs font-extrabold text-amber-700 text-center">Disederhanakan ÷2 → <b>1/6</b> ✨</div>
+                        </div>
+                        <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display font-bold text-lg text-teal-800">➗ Pembagian Pecahan</h3>
+                                <button onclick="playTone('magic'); speakID('Trik pembagian pecahan: Tetap, Ubah tanda bagi jadi kali, lalu Balik pecahan kedua.')" class="btn-3d px-3 py-1 rounded-xl bg-teal-500 border-b-2 border-teal-700 text-white font-extrabold text-xs">🔊 Trik</button>
+                            </div>
+                            <p class="text-xs font-bold text-slate-600">Trik Cepat: <b>Tetap – Ubah (×) – Balik!</b></p>
+                            <div class="bg-white rounded-2xl p-3 border-2 border-teal-200 flex items-center justify-center gap-2 text-teal-700">
+                                ${fracHTML(1,2,'text-xl')} <span class="font-display font-bold text-xl">÷</span> ${fracHTML(1,4,'text-xl')} <span class="font-display font-bold text-xl">=</span> ${fracHTML(1,2,'text-xl')} <span class="font-display font-bold text-xl text-rose-500">×</span> ${fracHTML(4,1,'text-xl')} <span class="font-display font-bold text-xl">=</span> <span class="font-display font-bold text-2xl">2</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-teal-700 text-center">Pecahan belakang dibalik: <b>1/4 → 4/1</b> 🔄</div>
                         </div>
                     </div>`;
                 renderTutFrac();
@@ -1507,9 +1579,11 @@
             updateQuizHeader();
         }
         function toggleHint() { playTone('click'); document.getElementById('quiz-hint-box').classList.toggle('hidden'); }
+        let autoNextTimer = null;
         function selectAnswer(val, btnEl) {
             if (state.answered) return;
             state.answered = true;
+            if (autoNextTimer) clearTimeout(autoNextTimer);
             const q = state.questions[state.currentIndex], ok = val === q.answer, fb = document.getElementById('quiz-feedback');
             document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = true);
             if (ok) {
@@ -1517,6 +1591,47 @@
                 btnEl.className = 'btn-3d py-4 px-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-2xl sm:text-3xl text-emerald-800 flex items-center justify-center min-h-[78px]';
                 fb.className = 'mt-6 p-4 rounded-2xl text-left bg-emerald-50 border-2 border-emerald-300 text-emerald-900 animate-pop';
                 fb.innerHTML = `<div class="font-display font-bold text-lg text-emerald-700">🎉 Hebat! Jawabanmu Benar!</div><div class="text-sm font-bold mt-0.5">${q.explanation}</div>`;
+            } else {
+                playTone('wrong');
+                state.streak = 0;
+                if (state.lives > 0) state.lives--;
+                btnEl.className = 'btn-3d py-4 px-4 rounded-2xl bg-rose-100 border-2 border-b-4 border-rose-500 font-display font-bold text-2xl sm:text-3xl text-rose-800 flex items-center justify-center min-h-[78px]';
+                fb.className = 'mt-6 p-4 rounded-2xl text-left bg-rose-50 border-2 border-rose-300 text-rose-900 animate-pop';
+                fb.innerHTML = `<div class="font-display font-bold text-lg text-rose-700">💪 Belum tepat, tetap semangat!</div><div class="text-sm font-bold mt-0.5">Jawaban benar: <b>${q.answer}</b>. ${q.explanation}</div>`;
+            }
+            updateQuizHeader();
+            fb.classList.remove('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            autoNextTimer = setTimeout(() => { nextQuestion(); }, 1800);
+        }
+
+        function nextQuestion() {
+            if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+            state.currentIndex++;
+            if (state.currentIndex >= state.questionCount || state.lives <= 0) {
+                showResult();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function showResult() {
+            playTone('win');
+            spawnConfetti(32);
+            document.getElementById('result-score').textContent = state.score;
+            document.getElementById('result-correct').textContent = `${state.correctCount} / ${state.questionCount}`;
+            const ratio = state.correctCount / state.questionCount;
+            const stars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
+            document.getElementById('result-stars').innerHTML = '⭐'.repeat(stars) + '<span class="opacity-25">⭐</span>'.repeat(3 - stars);
+            if (stars === 3) {
+                document.getElementById('result-emoji').textContent = '🏆';
+                document.getElementById('result-title').textContent = 'Luar Biasa!';
+                document.getElementById('result-message').textContent = 'Kamu hebat sekali hari ini!';
+            } else if (stars === 2) {
+                document.getElementById('result-emoji').textContent = '🌟';
+                document.getElementById('result-title').textContent = 'Bagus Sekali!';
+                document.getElementById('result-message').textContent = 'Sedikit lagi menuju bintang penuh!';
             } else {
                 document.getElementById('result-emoji').textContent = '💪';
                 document.getElementById('result-title').textContent = 'Tetap Semangat!';
@@ -1770,8 +1885,7 @@
                 playTone('correct');
                 spawnConfetti(20);
                 rqState.correct++;
-                state.totalStars++;
-                document.getElementById('global-stars').textContent = state.totalStars;
+                addGlobalStar(1);
                 btn.className = 'btn-3d py-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-3xl';
                 fb.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm animate-pop';
                 fb.innerHTML = `🎉 Benar sekali! ${q.explain}`;
@@ -1984,8 +2098,7 @@
                 playTone('correct');
                 spawnConfetti(20);
                 nqState.correct++;
-                state.totalStars++;
-                document.getElementById('global-stars').textContent = state.totalStars;
+                addGlobalStar(1);
                 btn.className = 'btn-3d py-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-3xl text-emerald-800';
                 fb.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm animate-pop';
                 fb.innerHTML = `🎉 Benar sekali! ${q.explain}`;
