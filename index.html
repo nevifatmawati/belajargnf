@@ -13,7 +13,7 @@
     <style>
         body {
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(160deg, #f0f9ff 0%, #fefce8 45%, #fdf2f8 100%);
+            background: linear-gradient(160deg, #86efac 0%, #4ade80 45%, #22c55e 100%);
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -153,33 +153,74 @@
         }
         .cloud-drift { animation: cloudDrift 9s ease-in-out infinite; }
     </style>
-        <!-- ================= VIEW 1: BERANDA (PETA HARTA KARUN PULAU) ================= -->
-        <section id="view-home" class="animate-pop">
-            <div class="ocean-map rounded-[2.5rem] border-8 border-white shadow-2xl px-4 py-7 sm:p-8 relative">
-                <!-- Tekstur Ombak & Dekorasi Laut -->
-                <div class="ocean-wave absolute inset-0 pointer-events-none"></div>
-                <div class="cloud-drift absolute top-4 left-4 text-5xl opacity-65 pointer-events-none select-none">☁️</div>
-                <div class="cloud-drift absolute top-14 right-6 text-6xl opacity-60 pointer-events-none select-none" style="animation-delay: -3s;">☁️</div>
-                <div class="absolute bottom-6 left-6 text-3xl opacity-80 pointer-events-none select-none float-slow">⛵</div>
-                <div class="absolute top-1/2 right-4 text-3xl opacity-80 pointer-events-none select-none float-slow" style="animation-delay: -1.5s;">🐬</div>
+</head>
+<body class="text-slate-800 antialiased">
 
-                <!-- Header Peta Petualangan -->
-                <div class="relative z-10 text-center max-w-xl mx-auto mb-8">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/90 text-sky-700 font-extrabold text-xs uppercase tracking-wider shadow-md mb-3">
-                        🗺️ Peta Harta Karun • Pilih Level Pulaumu!
-                    </span>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white drop-shadow-md leading-tight mb-2">
-                        Petualangan <span class="text-amber-300">Pulau Pintar</span>
-                    </h2>
-                    <p class="text-sky-50 font-bold text-sm sm:text-base drop-shadow">
-                        Ikuti batu loncatan dari Pulau 1 hingga Pulau Juara di puncak!
-                    </p>
+    <!-- HEADER UTAMA -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left">
+                <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 text-white flex items-center justify-center text-2xl shadow-md">🗺️</span>
+                <div>
+                    <div class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-tight">Matematika Ceria</div>
+                    <div class="text-[11px] font-extrabold text-sky-600 leading-tight">Peta Harta Karun Pulau</div>
+                </div>
+            </button>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3 py-1 rounded-full shadow-sm">
+                    <span class="text-base">⭐</span>
+                    <span id="global-stars" class="font-display font-bold text-amber-600 text-sm sm:text-base">0</span>
+                </div>
+                <button id="sound-btn" onclick="toggleSound()" class="btn-3d w-10 h-10 rounded-2xl bg-sky-50 border-2 border-sky-200 border-b-4 text-lg flex items-center justify-center" title="Suara">🔊</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ================= VIEW 1: PETA PULAU HARTA KARUN (HOME) ================= -->
+        <section id="view-home" class="animate-pop">
+            <div class="ocean-map rounded-[2.2rem] shadow-2xl border-4 border-sky-300 p-5 sm:p-8 ocean-wave">
+                <!-- Dekorasi Awan -->
+                <div class="cloud-drift absolute top-4 left-6 text-4xl opacity-80 select-none pointer-events-none">☁️</div>
+                <div class="cloud-drift absolute top-16 right-8 text-5xl opacity-75 select-none pointer-events-none" style="animation-delay: 1.5s;">☁️</div>
+                <div class="text-center relative z-10 mb-8">
+                    <span class="inline-block px-4 py-1 rounded-full bg-white/90 text-sky-700 font-black text-xs uppercase tracking-wider shadow mb-2">Petualangan Belajar TK & SD</span>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl text-blue-700 drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)]">Peta Pulau Pintar</h1>
+                    <p class="text-sky-50 font-bold text-sm sm:text-base mt-1 drop-shadow">Mulai dari Pulau 1 di bawah sampai Pulau 9 di puncak! 🚀</p>
                 </div>
 
-                <!-- JALUR ZIG-ZAG PULAU HARTA KARUN (ATAS = 8 -> BAWAH = 1) -->
+                <!-- JALUR ZIG-ZAG PULAU HARTA KARUN (ATAS = 9 -> BAWAH = 1) -->
                 <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-2">
 
-                    <!-- PULAU 8: PULAU JUARA (PUNCAK) -->
+                    <!-- PULAU 9: PULAU ULASAN & LAPORAN ORANG TUA (PUNCAK) -->
+                    <div class="w-full flex justify-center md:justify-end md:pr-6">
+                        <div class="treasure-island island-float-2 w-full max-w-[310px]">
+                            <div class="island-foam">
+                                <div class="island-land p-4 pt-6 text-center" style="background: radial-gradient(circle at 30% 25%, #e9d5ff 0%, #a855f7 52%, #7e22ce 100%); border-bottom-color: #581c87; box-shadow: inset 0 6px 12px rgba(255,255,255,0.38), 0 6px 0 0 #3b0764;">
+                                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center gap-1">
+                                        <div class="level-pin pin-purple">📊</div>
+                                    </div>
+                                    <span class="absolute top-2 left-4 text-lg select-none">📝</span>
+                                    <span class="absolute top-2 right-4 text-xl select-none">👨‍👩‍👧</span>
+                                    <div class="mt-2">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase">Pulau 9 • Orang Tua</span>
+                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Ulasan</h3>
+                                        <p class="text-purple-100 font-bold text-xs mb-2.5">Ringkasan belajar & rekomendasi!</p>
+                                        <button onclick="openReportView()" class="btn-3d w-full py-2 rounded-2xl bg-white border-b-4 border-purple-200 text-purple-700 font-display font-bold text-sm">📋 Lihat Laporan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batu Loncatan 9-8 -->
+                    <div class="flex items-center justify-center gap-3 my-1 translate-x-6">
+                        <div class="step-stone w-7 h-5"></div>
+                        <div class="step-stone w-9 h-7 mt-2"></div>
+                    </div>
+
+                    <!-- PULAU 8: PULAU JUARA -->
                     <div class="w-full flex justify-center">
                         <div class="treasure-island island-float-1 w-full max-w-[310px]">
                             <div class="island-foam">
@@ -528,39 +569,33 @@
                 <div id="quiz-question-area" class="my-6 flex flex-col items-center justify-center min-h-[110px]"></div>
                 <div id="quiz-options" class="grid grid-cols-2 gap-3.5 sm:gap-4 mt-6"></div>
                 <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-left animate-pop"></div>
-                <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full mt-5 py-3.5 rounded-2xl bg-sky-500 border-b-4 border-sky-700 text-white font-display font-bold text-xl">Soal Berikutnya →</button>
+                <div class="flex items-center justify-between gap-3 mt-5">
+                    <button id="quiz-prev-btn" onclick="prevQuestion()" class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold text-base sm:text-lg disabled:opacity-40 disabled:cursor-not-allowed">← Sebelumnya</button>
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-sky-500 border-b-4 border-sky-700 text-white font-display font-bold text-base sm:text-lg">Berikutnya →</button>
+                </div>
             </div>
         </section>
 
-        <!-- ================= VIEW 5: HASIL AKHIR ================= -->
+        <!-- ================= VIEW 5: HASIL AKHIR KUIS ================= -->
         <section id="view-result" class="hidden animate-pop max-w-lg mx-auto">
-            <div class="bg-white rounded-[2rem] p-7 sm:p-9 shadow-xl border-4 border-amber-200 text-center">
-                <div id="result-emoji" class="text-7xl mb-2 float-slow">🏆</div>
-                <h2 id="result-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mb-2">Luar Biasa!</h2>
-                <p id="result-message" class="text-slate-600 font-bold text-base mb-5">Kamu hebat sekali hari ini!</p>
-
-                <div id="result-stars" class="flex items-center justify-center gap-3 text-5xl sm:text-6xl mb-6">
-                    <span>⭐</span><span>⭐</span><span>⭐</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 mb-7">
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
-                        <div class="text-xs font-extrabold text-amber-700 uppercase">Skor Total</div>
-                        <div id="result-score" class="font-display font-bold text-3xl text-amber-600 mt-1">50</div>
+            <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-amber-200 text-center">
+                <div id="result-emoji" class="text-7xl mb-2">🏆</div>
+                <h2 id="result-title" class="font-display font-bold text-3xl text-slate-800 mb-1">Luar Biasa!</h2>
+                <p id="result-message" class="text-slate-600 font-bold text-sm mb-4">Kamu hebat sekali hari ini!</p>
+                <div id="result-stars" class="text-5xl my-4">⭐⭐⭐</div>
+                <div class="grid grid-cols-2 gap-3 my-6">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">Skor</div>
+                        <div id="result-score" class="font-display font-bold text-3xl text-amber-700">0</div>
                     </div>
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
-                        <div class="text-xs font-extrabold text-emerald-700 uppercase">Jawaban Benar</div>
-                        <div id="result-correct" class="font-display font-bold text-3xl text-emerald-600 mt-1">5 / 5</div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-emerald-600 uppercase">Benar</div>
+                        <div id="result-correct" class="font-display font-bold text-3xl text-emerald-700">0 / 5</div>
                     </div>
                 </div>
-
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="goHome()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold text-lg">
-                        🏠 Menu Utama
-                    </button>
-                    <button onclick="startQuiz()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold text-lg">
-                        🔄 Main Lagi
-                    </button>
+                <div class="flex gap-3">
+                    <button onclick="goHome()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold">🏠 Peta Pulau</button>
+                    <button onclick="startQuiz()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold">🔄 Main Lagi</button>
                 </div>
             </div>
         </section>
@@ -663,6 +698,25 @@
             </div>
         </section>
 
+        <!-- ================= VIEW 8: PULAU ULASAN & LAPORAN ORANG TUA ================= -->
+        <section id="view-report" class="hidden animate-pop">
+            <div class="bg-white rounded-[2rem] shadow-xl border-4 border-purple-200 overflow-hidden">
+                <div class="p-6 text-white bg-gradient-to-r from-purple-600 to-indigo-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-16 h-16 rounded-2xl bg-white/25 flex items-center justify-center text-4xl shrink-0">📊</div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase mb-1">Pulau 9 • Khusus Orang Tua</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl">Ringkasan Hasil Belajar</h2>
+                            <p class="text-purple-100 font-semibold text-sm">Pantau perkembangan, kekurangan, dan saran belajar anak.</p>
+                        </div>
+                    </div>
+                    <button onclick="goHome()" class="btn-3d px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border-b-4 border-black/15 text-white font-bold text-sm shrink-0">← Kembali</button>
+                </div>
+
+                <div id="report-content" class="p-5 sm:p-8 space-y-6"></div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="text-center py-5 text-slate-400 font-bold text-xs">
@@ -757,7 +811,8 @@
 
         function toggleSound() {
             state.soundEnabled = !state.soundEnabled;
-            document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+            const btn = document.getElementById('sound-btn');
+            if (btn) btn.textContent = state.soundEnabled ? '🔊' : '🔇';
             if (state.soundEnabled) playTone('click');
             else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         }
@@ -782,11 +837,174 @@
             if (el) el.textContent = state.totalStars;
         }
 
+        // ==========================================
+        // 1B. PENCATATAN PROGRES & LAPORAN ORANG TUA
+        // ==========================================
+        const REPORT_STORAGE_KEY = 'matematika_ceria_progress_v1';
+        const TOPIC_LABELS = {
+            'Perkalian': { label: 'Perkalian Dasar', icon: '✖️', tip: 'Ajak anak bermain tebak-tebakan perkalian cepat sambil menggunakan trik jari (×9) dan lipat ganda (×4).' },
+            'Cerita Perkalian': { label: 'Cerita Perkalian', icon: '📖', tip: 'Latih anak menggarisbawahi kata kunci seperti "tiap bungkus" atau "masing-masing" pada soal cerita.' },
+            'Pembagian': { label: 'Pembagian Seru', icon: '➗', tip: 'Gunakan benda nyata (kue, permen, mainan) untuk dibagi sama rata ke beberapa wadah agar konsepnya makin kuat.' },
+            'Cerita Pembagian': { label: 'Cerita Pembagian', icon: '🍩', tip: 'Biasakan anak mengubah soal cerita bagi menjadi pertanyaan "berapa kali berapa sama dengan jumlah awal?".' },
+            'Pecahan': { label: 'Pecahan Visual', icon: '🍕', tip: 'Saat makan pizza, kue, atau buah, ajak anak menyebutkan bagian yang dimakan sebagai pecahan.' },
+            'Cerita Pecahan': { label: 'Cerita Pecahan', icon: '🍫', tip: 'Ingatkan anak bahwa jika penyebutnya sama, cukup jumlahkan atau kurangkan angka bagian atasnya saja.' },
+            'Puluhan': { label: 'Perkalian Puluhan', icon: '🔟', tip: 'Latih kembali Trik Simpan Angka Nol agar anak lebih percaya diri menghitung puluhan.' },
+            'Ratusan': { label: 'Perkalian Ratusan', icon: '💯', tip: 'Dampingi anak memecah angka ratusan menjadi ratusan + puluhan + satuan sebelum dikalikan.' },
+            'Cerita Puluhan': { label: 'Cerita Puluhan', icon: '🪙', tip: 'Ajak anak membaca angka puluhan dengan tenang lalu kalikan angka depannya terlebih dahulu.' },
+            'Membaca TK': { label: 'Membaca TK', icon: '🔤', tip: 'Luangkan 10 menit sehari membaca suku kata berwarna bersama sambil menunjuk hurufnya satu per satu.' },
+            'Angka TK': { label: 'Angka TK (1–10)', icon: '🦆', tip: 'Ajak anak menghitung benda di sekitar rumah (tangga, buah, mainan) sambil menyebutkan bentuk angkanya.' }
+        };
+
+        let learningStats = {};
+        try {
+            const saved = localStorage.getItem(REPORT_STORAGE_KEY);
+            if (saved) learningStats = JSON.parse(saved);
+        } catch (e) { learningStats = {}; }
+
+        function recordAttempt(topicKey, isCorrect) {
+            const key = TOPIC_LABELS[topicKey] ? topicKey : 'Perkalian';
+            if (!learningStats[key]) learningStats[key] = { attempts: 0, correct: 0, wrong: 0 };
+            learningStats[key].attempts += 1;
+            if (isCorrect) learningStats[key].correct += 1;
+            else learningStats[key].wrong += 1;
+            try { localStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify(learningStats)); } catch (e) {}
+        }
+
+        function resetLearningReport() {
+            learningStats = {};
+            try { localStorage.removeItem(REPORT_STORAGE_KEY); } catch (e) {}
+            playTone('click');
+            renderReportView();
+        }
+
+        function openReportView() {
+            playTone('click');
+            renderReportView();
+            showView('view-report');
+        }
+
+        function renderReportView() {
+            const box = document.getElementById('report-content');
+            const entries = Object.entries(learningStats).filter(([, s]) => s.attempts > 0);
+            const totalAttempts = entries.reduce((sum, [, s]) => sum + s.attempts, 0);
+            const totalCorrect = entries.reduce((sum, [, s]) => sum + s.correct, 0);
+            const totalWrong = entries.reduce((sum, [, s]) => sum + s.wrong, 0);
+            const accuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+            if (totalAttempts === 0) {
+                box.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-purple-50 border-4 border-dashed border-purple-200 rounded-3xl">
+                        <div class="text-6xl mb-3">🌱</div>
+                        <h3 class="font-display font-bold text-2xl text-purple-900 mb-2">Belum Ada Riwayat Latihan</h3>
+                        <p class="text-slate-600 font-bold text-sm max-w-md mx-auto mb-6">
+                            Ajak anak mencoba bermain di salah satu pulau (Membaca TK, Angka TK, atau Matematika SD). Hasil belajar, kekurangan, dan rekomendasi orang tua akan otomatis muncul di sini!
+                        </p>
+                        <button onclick="goHome()" class="btn-3d px-6 py-3 rounded-2xl bg-purple-600 border-b-4 border-purple-800 text-white font-display font-bold">🗺️ Kembali ke Peta Pulau</button>
+                    </div>`;
+                return;
+            }
+
+            // Urutkan dari yang paling banyak salah / akurasi terendah
+            const sorted = [...entries].sort((a, b) => {
+                if (b[1].wrong !== a[1].wrong) return b[1].wrong - a[1].wrong;
+                return (a[1].correct / a[1].attempts) - (b[1].correct / b[1].attempts);
+            });
+            const weakest = sorted.filter(([, s]) => s.wrong > 0).slice(0, 3);
+
+            box.innerHTML = `
+                <!-- Ringkasan Angka Utama -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-sky-600 uppercase">Total Soal</div>
+                        <div class="font-display font-bold text-3xl text-sky-800 mt-1">${totalAttempts}</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-emerald-600 uppercase">Benar</div>
+                        <div class="font-display font-bold text-3xl text-emerald-700 mt-1">${totalCorrect}</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-rose-600 uppercase">Salah</div>
+                        <div class="font-display font-bold text-3xl text-rose-700 mt-1">${totalWrong}</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">Akurasi</div>
+                        <div class="font-display font-bold text-3xl text-amber-700 mt-1">${accuracy}%</div>
+                    </div>
+                </div>
+
+                <!-- Kekurangan / Bagian yang Masih Banyak Salah -->
+                <div class="bg-rose-50/70 border-2 border-rose-200 rounded-3xl p-5 space-y-3">
+                    <h3 class="font-display font-bold text-xl text-rose-800">⚠️ Bagian yang Perlu Dilatih Lagi</h3>
+                    ${weakest.length === 0
+                        ? `<p class="font-bold text-emerald-700 text-sm">Luar biasa! Belum ada jawaban yang salah sejauh ini. Pertahankan semangat belajarnya ya! 🎉</p>`
+                        : `<div class="space-y-3">${weakest.map(([k, s]) => {
+                            const info = TOPIC_LABELS[k] || { label: k, icon: '📌' };
+                            const acc = Math.round((s.correct / s.attempts) * 100);
+                            return `<div class="bg-white rounded-2xl p-3.5 border border-rose-200">
+                                <div class="flex items-center justify-between font-bold text-sm mb-1.5">
+                                    <span class="text-slate-800">${info.icon} ${info.label}</span>
+                                    <span class="text-rose-600">${s.wrong} salah dari ${s.attempts} soal (${acc}% benar)</span>
+                                </div>
+                                <div class="w-full h-3 bg-rose-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 rounded-full" style="width: ${acc}%"></div>
+                                </div>
+                            </div>`;
+                        }).join('')}</div>`
+                    }
+                </div>
+
+                <!-- Rekomendasi Praktis untuk Orang Tua -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-5 space-y-3">
+                    <h3 class="font-display font-bold text-xl text-indigo-900">💡 Rekomendasi untuk Orang Tua</h3>
+                    <div class="space-y-2.5 text-sm font-bold text-slate-700">
+                        ${weakest.length === 0
+                            ? `<div class="bg-white rounded-2xl p-3.5 border border-indigo-200">🌟 Anak sudah menguasai materi yang dicoba! Orang tua dapat mengajak anak naik level ke tingkat <b>Sedang</b> atau mencoba <b>Mode Soal Cerita</b>.</div>`
+                            : weakest.map(([k]) => {
+                                const info = TOPIC_LABELS[k] || { label: k, icon: '📌', tip: 'Dampingi anak mengulang tutorial visual sebelum mengerjakan kuis kembali.' };
+                                return `<div class="bg-white rounded-2xl p-3.5 border border-indigo-200 flex items-start gap-2.5">
+                                    <span class="text-xl shrink-0">${info.icon}</span>
+                                    <div><span class="text-indigo-700">${info.label}:</span> ${info.tip}</div>
+                                </div>`;
+                            }).join('')
+                        }
+                        <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200 text-amber-900">
+                            ⏰ <b>Tips Rutinitas:</b> Cukup berlatih 10–15 menit per hari secara santai dan beri pujian atas usaha anak, bukan hanya nilainya.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rincian Semua Materi -->
+                <div class="space-y-2.5">
+                    <h3 class="font-display font-bold text-lg text-slate-800">📚 Rincian Semua Materi yang Dikerjakan</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${sorted.map(([k, s]) => {
+                            const info = TOPIC_LABELS[k] || { label: k, icon: '📌' };
+                            const acc = Math.round((s.correct / s.attempts) * 100);
+                            return `<div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-display font-bold text-slate-800">${info.icon} ${info.label}</div>
+                                    <div class="text-xs font-bold text-slate-500">Dikerjakan: ${s.attempts}× • Benar: ${s.correct} • Salah: ${s.wrong}</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full font-display font-bold text-sm ${acc >= 80 ? 'bg-emerald-100 text-emerald-700' : acc >= 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'}">${acc}%</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="resetLearningReport()" class="btn-3d px-4 py-2.5 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-600 font-bold text-sm">🗑️ Reset Laporan</button>
+                    <button onclick="goHome()" class="btn-3d px-6 py-2.5 rounded-2xl bg-purple-600 border-b-4 border-purple-800 text-white font-display font-bold text-sm">🗺️ Kembali ke Peta</button>
+                </div>
+            `;
+        }
+
         function showView(viewId) {
-            ['view-home', 'view-tutorial', 'view-setup', 'view-quiz', 'view-result', 'view-tk-reading', 'view-tk-numbers'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
+            ['view-home', 'view-tutorial', 'view-setup', 'view-quiz', 'view-result', 'view-tk-reading', 'view-tk-numbers', 'view-report'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
             });
             const target = document.getElementById(viewId);
+            if (!target) return;
             target.classList.remove('hidden');
             target.classList.remove('animate-pop');
             void target.offsetWidth;
@@ -811,12 +1029,6 @@
                 utter.pitch = 1.1;
                 window.speechSynthesis.speak(utter);
             } catch (e) { /* abaikan error speech */ }
-        }
-
-        function goHome() {
-            playTone('click');
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            showView('view-home');
         }
 
         const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -987,6 +1199,7 @@
 
         function checkReadQuiz(chosen, correct, mode) {
             const fb = document.getElementById('read-quiz-fb');
+            recordAttempt('Membaca TK', chosen === correct);
             if (chosen === correct) {
                 playTone('correct');
                 spawnConfetti(18);
@@ -1135,6 +1348,7 @@
 
         function checkNumQuiz(chosen, correct) {
             const fb = document.getElementById('num-quiz-fb');
+            recordAttempt('Angka TK', chosen === correct);
             if (chosen === correct) {
                 playTone('correct');
                 spawnConfetti(18);
@@ -1567,7 +1781,13 @@
             document.getElementById('quiz-hint-box').classList.add('hidden');
             document.getElementById('quiz-hint-box').innerHTML = `💡 <b>Petunjuk:</b> ${q.hint}`;
             document.getElementById('quiz-feedback').classList.add('hidden');
-            document.getElementById('quiz-next-btn').classList.add('hidden');
+            const prevBtn = document.getElementById('quiz-prev-btn');
+            if (prevBtn) prevBtn.disabled = state.currentIndex === 0;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (nextBtn) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = state.currentIndex >= state.questionCount - 1 ? 'Lihat Hasil →' : 'Berikutnya →';
+            }
             const div = document.getElementById('quiz-options'); div.innerHTML = '';
             q.options.forEach(opt => {
                 const btn = document.createElement('button');
@@ -1580,11 +1800,20 @@
         }
         function toggleHint() { playTone('click'); document.getElementById('quiz-hint-box').classList.toggle('hidden'); }
         let autoNextTimer = null;
+        function prevQuestion() {
+            if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+            if (state.currentIndex > 0) {
+                playTone('click');
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
         function selectAnswer(val, btnEl) {
             if (state.answered) return;
             state.answered = true;
             if (autoNextTimer) clearTimeout(autoNextTimer);
             const q = state.questions[state.currentIndex], ok = val === q.answer, fb = document.getElementById('quiz-feedback');
+            recordAttempt(q.topic, ok);
             document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = true);
             if (ok) {
                 playTone('correct'); spawnConfetti(22); state.score += 10; state.correctCount++; state.streak++; addGlobalStar(1);
@@ -1781,75 +2010,82 @@
         function switchReadingTab(tab) {
             playTone('click');
             ['vokal', 'sukukata', 'latihan'].forEach(t => {
-                document.getElementById(`rtab-content-${t}`).classList.add('hidden');
-                document.getElementById(`rtab-${t}`).className = 'btn-3d px-4 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 border-pink-200 bg-white text-pink-700';
+                const contentEl = document.getElementById(`rtab-content-${t}`);
+                const btnEl = document.getElementById(`rtab-${t}`);
+                if (contentEl) contentEl.classList.add('hidden');
+                if (btnEl) btnEl.className = 'btn-3d px-4 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 border-pink-200 bg-white text-pink-700';
             });
-            document.getElementById(`rtab-content-${tab}`).classList.remove('hidden');
-            document.getElementById(`rtab-${tab}`).className = 'btn-3d px-4 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 border-pink-700 bg-pink-500 text-white';
+            const activeContent = document.getElementById(`rtab-content-${tab}`);
+            const activeBtn = document.getElementById(`rtab-${tab}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+            if (activeBtn) activeBtn.className = 'btn-3d px-4 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 border-pink-700 bg-pink-500 text-white';
             if (tab === 'latihan') startReadingQuiz();
         }
 
         function renderVowels() {
-            document.getElementById('vokal-grid').innerHTML = tkVowels.map(v => `
-                <button onclick="playTone('click'); speak('${v.letter}. ${v.word}')" class="btn-3d bg-gradient-to-b ${v.bg} border-b-8 ${v.border} text-white rounded-3xl p-5 flex flex-col items-center gap-2 shadow-lg">
-                    <span class="font-display font-bold text-6xl leading-none drop-shadow">${v.letter} <span class="text-4xl opacity-90">${v.lower}</span></span>
+            const grid = document.getElementById('vokal-grid');
+            if (!grid) return;
+            grid.innerHTML = tkVowels.map(v => `
+                <button onclick="playTone('click'); speak('${v.letter}. ${v.letter} untuk ${v.word}')" class="btn-3d bg-gradient-to-br ${v.bg} ${v.border} border-b-8 rounded-3xl p-5 text-white flex flex-col items-center gap-2 shadow-md">
+                    <span class="font-display font-bold text-6xl drop-shadow">${v.letter}</span>
+                    <span class="font-display font-bold text-2xl opacity-90">${v.lower}</span>
                     <span class="text-5xl my-1">${v.emoji}</span>
-                    <span class="bg-white/25 px-3 py-1 rounded-full font-extrabold text-sm">${v.word} 🔊</span>
+                    <span class="px-3 py-0.5 rounded-full bg-white/25 font-extrabold text-sm">${v.word}</span>
                 </button>
             `).join('');
         }
 
         function renderConsonants() {
-            document.getElementById('consonant-selector').innerHTML = tkConsonants.map(c => {
-                const active = c === currentConsonant;
-                return `<button onclick="selectConsonant('${c}')" class="btn-3d w-11 h-11 rounded-2xl font-display font-bold text-lg border-b-4 ${active ? 'bg-indigo-600 border-indigo-800 text-white' : 'bg-white border-slate-200 text-slate-700'}">${c}</button>`;
-            }).join('');
+            const sel = document.getElementById('consonant-selector');
+            if (!sel) return;
+            sel.innerHTML = tkConsonants.map(c => `
+                <button onclick="selectConsonant('${c}')" class="btn-3d w-10 h-10 rounded-xl font-display font-bold text-lg border-b-4 ${c === currentConsonant ? 'bg-pink-500 border-pink-700 text-white' : 'bg-white border-pink-200 text-pink-700'}">${c}</button>
+            `).join('');
             renderSyllables();
         }
 
         function selectConsonant(c) {
             playTone('click');
             currentConsonant = c;
+            speak(c.toLowerCase());
             renderConsonants();
-            speak(c);
         }
 
         function renderSyllables() {
+            const box = document.getElementById('syllable-display');
+            if (!box) return;
             const c = currentConsonant.toLowerCase();
-            document.getElementById('syllable-display').innerHTML = `
-                <div class="text-center font-bold text-slate-500 text-sm mb-4">
-                    Huruf <span class="text-slate-800 font-black">konsonan berwarna gelap</span> & huruf <span class="text-rose-500 font-black">vokal berwarna cerah</span>. Ketuk untuk mendengar!
-                </div>
+            box.innerHTML = `
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
-                    ${tkVowels.map(v => {
-                        const syl = c + v.lower;
-                        return `<button onclick="playTone('click'); speak('${syl}')" class="btn-3d bg-white border-4 border-slate-200 hover:border-pink-300 rounded-3xl py-6 px-3 flex flex-col items-center gap-2 shadow-sm">
-                            <div class="font-display font-bold text-5xl">
-                                <span class="text-slate-800">${c}</span><span class="${v.text}">${v.lower}</span>
+                    ${tkVowels.map(v => `
+                        <button onclick="playTone('click'); speak('${c}${v.lower}')" class="btn-3d bg-white border-4 border-pink-200 border-b-8 rounded-3xl p-4 flex flex-col items-center justify-center gap-2 shadow-sm">
+                            <div class="font-display font-bold text-5xl tracking-tight">
+                                <span class="text-indigo-600">${c}</span><span style="color:${v.hex}">${v.lower}</span>
                             </div>
-                            <span class="text-xs font-extrabold text-slate-400">🔊 Dengarkan</span>
-                        </button>`;
-                    }).join('')}
+                            <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-600 font-extrabold text-xs">🔊 Baca</span>
+                        </button>
+                    `).join('')}
                 </div>
             `;
         }
 
         function startReadingQuiz() {
-            rqState = { questions: shuffle(tkReadingQuizBank).slice(0, 5), idx: 0, score: 0, correct: 0, answered: false };
+            rqState = { questions: shuffle(tkReadingQuizBank), idx: 0, score: 0, correct: 0, answered: false };
             renderReadingQuestion();
         }
 
         function renderReadingQuestion() {
             const area = document.getElementById('rq-area');
+            if (!area) return;
             if (rqState.idx >= rqState.questions.length) {
                 playTone('win');
                 spawnConfetti(30);
-                const stars = rqState.correct >= 4 ? 3 : rqState.correct >= 2 ? 2 : 1;
+                const stars = rqState.correct >= Math.ceil(rqState.questions.length * 0.8) ? 3 : rqState.correct >= Math.ceil(rqState.questions.length * 0.4) ? 2 : 1;
                 area.innerHTML = `
                     <div class="text-center bg-pink-50 border-4 border-pink-200 rounded-3xl p-8 animate-pop">
                         <div class="text-6xl mb-2">🏆</div>
-                        <h3 class="font-display font-bold text-3xl text-slate-800 mb-2">Hebat Sekali!</h3>
-                        <div class="text-5xl my-4">${'⭐'.repeat(stars)}${'<span class="opacity-25">⭐</span>'.repeat(3-stars)}</div>
+                        <h3 class="font-display font-bold text-3xl text-slate-800 mb-2">Hebat Membaca!</h3>
+                        <div class="text-5xl my-4">${'⭐'.repeat(stars)}${'<span class="opacity-25">⭐</span>'.repeat(3 - stars)}</div>
                         <p class="font-bold text-slate-600 mb-6">Kamu menjawab benar <b>${rqState.correct} dari ${rqState.questions.length}</b> soal membaca!</p>
                         <button onclick="startReadingQuiz()" class="btn-3d px-8 py-3.5 rounded-2xl bg-pink-500 border-b-4 border-pink-700 text-white font-display font-bold text-lg">🔄 Main Lagi</button>
                     </div>`;
@@ -1863,15 +2099,18 @@
                     <button onclick="speak('${q.narasi.replace(/'/g, '')}')" class="btn-3d px-3.5 py-1.5 rounded-xl bg-amber-100 border-b-2 border-amber-300 text-amber-800 font-extrabold text-xs">🔊 Dengarkan Narasi</button>
                 </div>
                 <div class="bg-pink-50/70 border-2 border-pink-200 rounded-3xl p-5 text-center mb-5">
-                    <div class="text-7xl mb-3">${q.emoji}</div>
-                    <p class="font-bold text-slate-700 text-base sm:text-lg leading-relaxed mb-3">${q.narasi}</p>
-                    <div class="font-display font-bold text-3xl text-slate-800 bg-white inline-block px-5 py-2 rounded-2xl border-2 border-pink-200">${q.display}</div>
+                    <div class="text-6xl mb-2">${q.emoji}</div>
+                    <p class="font-bold text-slate-700 text-base sm:text-lg leading-relaxed mb-2">${q.narasi}</p>
+                    <div class="font-display font-bold text-3xl text-slate-800">${q.display}</div>
                 </div>
                 <div class="grid grid-cols-2 gap-3.5" id="rq-opts">
-                    ${q.options.map(o => `<button onclick="answerReadingQuiz('${o.value}', this)" class="btn-3d py-4 rounded-2xl bg-slate-50 hover:bg-pink-50 border-2 border-b-4 border-slate-200 font-display font-bold text-3xl">${o.label}</button>`).join('')}
+                    ${q.options.map(o => `<button onclick="answerReadingQuiz('${o.value}', this)" class="btn-3d py-4 rounded-2xl bg-slate-50 hover:bg-pink-50 border-2 border-b-4 border-slate-200 font-display font-bold text-3xl text-slate-800">${o.label}</button>`).join('')}
                 </div>
                 <div id="rq-fb" class="hidden mt-5 p-4 rounded-2xl text-left"></div>
-                <button id="rq-next" onclick="rqState.idx++; renderReadingQuestion();" class="hidden btn-3d w-full mt-4 py-3.5 rounded-2xl bg-pink-500 border-b-4 border-pink-700 text-white font-display font-bold text-xl">Soal Berikutnya →</button>
+                <div class="flex items-center justify-between gap-3 mt-4">
+                    <button id="rq-prev" onclick="if(rqState.idx > 0){ playTone('click'); rqState.idx--; renderReadingQuestion(); }" ${rqState.idx === 0 ? 'disabled' : ''} class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold text-base sm:text-lg disabled:opacity-40 disabled:cursor-not-allowed">← Sebelumnya</button>
+                    <button id="rq-next" onclick="playTone('click'); rqState.idx++; renderReadingQuestion();" class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-pink-500 border-b-4 border-pink-700 text-white font-display font-bold text-base sm:text-lg">${rqState.idx >= rqState.questions.length - 1 ? 'Lihat Hasil →' : 'Berikutnya →'}</button>
+                </div>
             `;
         }
 
@@ -1879,6 +2118,7 @@
             if (rqState.answered) return;
             rqState.answered = true;
             const q = rqState.questions[rqState.idx];
+            recordAttempt('Membaca TK', val === q.answer);
             const fb = document.getElementById('rq-fb');
             document.querySelectorAll('#rq-opts button').forEach(b => b.disabled = true);
             if (val === q.answer) {
@@ -1886,84 +2126,31 @@
                 spawnConfetti(20);
                 rqState.correct++;
                 addGlobalStar(1);
-                btn.className = 'btn-3d py-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-3xl';
+                btn.className = 'btn-3d py-4 rounded-2xl bg-emerald-100 border-2 border-b-4 border-emerald-500 font-display font-bold text-3xl text-emerald-800';
                 fb.className = 'mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-sm animate-pop';
                 fb.innerHTML = `🎉 Benar sekali! ${q.explain}`;
             } else {
                 playTone('wrong');
-                btn.className = 'btn-3d py-4 rounded-2xl bg-rose-100 border-2 border-b-4 border-rose-500 font-display font-bold text-3xl';
+                btn.className = 'btn-3d py-4 rounded-2xl bg-rose-100 border-2 border-b-4 border-rose-500 font-display font-bold text-3xl text-rose-800';
                 fb.className = 'mt-5 p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 font-bold text-sm animate-pop';
-                fb.innerHTML = `💪 Belum tepat. ${q.explain}`;
+                fb.innerHTML = `💪 Belum tepat. Jawaban benar: <b>${q.answer}</b>. ${q.explain}`;
             }
             fb.classList.remove('hidden');
-            document.getElementById('rq-next').classList.remove('hidden');
         }
 
-        // ==========================================
-        // 7. MENU BELAJAR ANGKA TK (1-10, BERHITUNG, LATIHAN)
-        // ==========================================
-        const tkNumbersData = [
-            { n: 1, name: 'Satu', shape: 'Pensil', shapeEmoji: '✏️', item: '🍎', itemName: 'Apel', desc: 'Angka 1 berdiri tegak seperti pensil!' },
-            { n: 2, name: 'Dua', shape: 'Bebek', shapeEmoji: '🦆', item: '🍌', itemName: 'Pisang', desc: 'Angka 2 melengkung seperti bebek berenang!' },
-            { n: 3, name: 'Tiga', shape: 'Kupu-kupu', shapeEmoji: '🦋', item: '🍓', itemName: 'Stroberi', desc: 'Angka 3 seperti sayap kupu-kupu cantik!' },
-            { n: 4, name: 'Empat', shape: 'Kursi Terbalik', shapeEmoji: '🪑', item: '🍊', itemName: 'Jeruk', desc: 'Angka 4 mirip kursi yang terbalik!' },
-            { n: 5, name: 'Lima', shape: 'Kuda Laut', shapeEmoji: '🐡', item: '⭐', itemName: 'Bintang', desc: 'Angka 5 perutnya buncit seperti kuda laut!' },
-            { n: 6, name: 'Enam', shape: 'Siput', shapeEmoji: '🐌', item: '🍪', itemName: 'Biskuit', desc: 'Angka 6 melingkar di bawah seperti rumah siput!' },
-            { n: 7, name: 'Tujuh', shape: 'Tongkat Kakek', shapeEmoji: '🦯', item: '🎈', itemName: 'Balon', desc: 'Angka 7 gagangnya lurus seperti tongkat kakek!' },
-            { n: 8, name: 'Delapan', shape: 'Boneka Salju', shapeEmoji: '⛄', item: '🌸', itemName: 'Bunga', desc: 'Angka 8 bulat atas bawah seperti boneka salju!' },
-            { n: 9, name: 'Sembilan', shape: 'Balon Bertali', shapeEmoji: '🎈', item: '🍩', itemName: 'Donat', desc: 'Angka 9 bulat di atas seperti balon bertali!' },
-            { n: 10, name: 'Sepuluh', shape: 'Tongkat & Bola', shapeEmoji: '🏑', item: '🧁', itemName: 'Kue', desc: 'Angka 10 seperti tongkat ditemani bola bulat!' }
-        ];
+        // Data & Fungsi Lengkap Belajar Angka TK (Pulau 2)
         let currentTKNum = 1;
-
         const tkNumQuizBank = [
-            {
-                type: 'Hitung Benda',
-                item: '🍎', count: 4,
-                narasi: 'Dina pergi ke kebun kakek dan memetik buah segar! Ketuk setiap apel di bawah untuk menghitungnya:',
-                answer: '4',
-                options: ['3', '4', '5', '6'],
-                explain: 'Ada 4 buah apel di keranjang Dina!'
-            },
-            {
-                type: 'Tebak Bentuk',
-                emoji: '🦆',
-                narasi: 'Ada sebuah angka yang bentuknya mirip bebek sedang berenang di kolam. Angka berapakah itu?',
-                answer: '2',
-                options: ['1', '2', '3', '5'],
-                explain: 'Angka 2 bentuknya melengkung seperti bebek!'
-            },
-            {
-                type: 'Hitung Benda',
-                item: '🎈', count: 6,
-                narasi: 'Budi merayakan ulang tahun dengan banyak balon warna-warni. Ayo ketuk balonnya satu per satu untuk menghitung!',
-                answer: '6',
-                options: ['5', '6', '7', '8'],
-                explain: 'Semuanya ada 6 buah balon.'
-            },
-            {
-                type: 'Tebak Bentuk',
-                emoji: '⛄',
-                narasi: 'Angka ini punya dua lingkaran bertumpuk, mirip sekali dengan boneka salju yang lucu. Angka berapakah itu?',
-                answer: '8',
-                options: ['6', '7', '8', '9'],
-                explain: 'Angka 8 mirip boneka salju atau kacamata!'
-            },
-            {
-                type: 'Tambah Visual',
-                emoji: '🍓🍓 + 🍓',
-                narasi: 'Adik punya 2 stroberi, lalu ibu memberi 1 stroberi lagi. Sekarang berapa jumlah semua stroberi adik?',
-                answer: '3',
-                options: ['2', '3', '4', '5'],
-                explain: '2 ditambah 1 sama dengan 3 stroberi!'
-            }
+            { type: 'Hitung Benda', item: '🍎', count: 3, narasi: 'Dina memetik apel merah di kebun. Coba ketuk dan hitung, ada berapa apelnya?', options: ['2', '3', '4', '5'], answer: '3', explain: 'Jumlah apelnya ada 3.' },
+            { type: 'Hitung Benda', item: '🦆', count: 4, narasi: 'Di kolam ada bebek yang sedang berenang bersama. Ada berapa bebeknya?', options: ['3', '4', '5', '6'], answer: '4', explain: 'Jumlah bebeknya ada 4.' },
+            { type: 'Hitung Benda', item: '⭐', count: 5, narasi: 'Bintang berkelip indah di langit malam. Yuk hitung berapa bintangnya!', options: ['4', '5', '6', '7'], answer: '5', explain: 'Jumlah bintangnya ada 5.' },
+            { type: 'Tebak Bentuk', emoji: '🦆', narasi: 'Angka berapakah yang bentuknya mirip dengan seekor bebek?', options: ['1', '2', '3', '8'], answer: '2', explain: 'Angka 2 bentuknya melengkung mirip bebek.' },
+            { type: 'Tebak Bentuk', emoji: '☃️', narasi: 'Angka berapakah yang bentuknya mirip boneka salju atau kacamata?', options: ['6', '7', '8', '9'], answer: '8', explain: 'Angka 8 berbentuk dua lingkaran seperti boneka salju.' }
         ];
         let nqState = { questions: [], idx: 0, correct: 0, answered: false, tapCount: 0 };
 
         function openTKNumbers() {
             playTone('click');
-            currentTKNum = 1;
-            countedSet.clear();
             renderNumberSelector();
             renderNumberDetail();
             switchNumbersTab('kenali');
@@ -1982,47 +2169,43 @@
         }
 
         function renderNumberSelector() {
-            document.getElementById('number-selector').innerHTML = tkNumbersData.map(d => {
-                const active = d.n === currentTKNum;
-                return `<button onclick="selectTKNumber(${d.n})" class="btn-3d w-12 h-12 rounded-2xl font-display font-bold text-xl border-b-4 ${active ? 'bg-emerald-500 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700'}">${d.n}</button>`;
-            }).join('');
+            document.getElementById('number-selector').innerHTML = tkNumbers.map(x => `
+                <button onclick="selectTKNumber(${x.n})" class="btn-3d w-12 h-12 rounded-2xl font-display font-bold text-xl border-b-4 ${x.n === currentTKNum ? 'bg-emerald-500 border-emerald-700 text-white' : 'bg-white border-emerald-200 text-emerald-700'}">${x.n}</button>
+            `).join('');
         }
 
         function selectTKNumber(n) {
             playTone('click');
             currentTKNum = n;
-            countedSet.clear();
+            countedSet = new Set();
+            speak(`Angka ${n}`);
             renderNumberSelector();
             renderNumberDetail();
-            const d = tkNumbersData[n - 1];
-            speak(`Angka ${d.name}. ${d.desc}`);
         }
 
         function renderNumberDetail() {
-            const d = tkNumbersData[currentTKNum - 1];
-            let itemsHTML = '';
-            for (let i = 1; i <= d.n; i++) {
-                const isCounted = countedSet.has(i);
-                itemsHTML += `<button onclick="tapCountItem(${i})" class="btn-3d w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 flex flex-col items-center justify-center transition ${isCounted ? 'bg-amber-100 border-amber-400 scale-105' : 'bg-white border-emerald-200'}">
-                    <span class="text-3xl sm:text-4xl">${d.item}</span>
-                    ${isCounted ? `<span class="text-xs font-black text-amber-700 leading-none">${i}</span>` : ''}
-                </button>`;
-            }
+            const d = tkNumbers.find(x => x.n === currentTKNum);
             document.getElementById('number-detail-card').innerHTML = `
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="text-center md:w-1/3 bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm w-full">
-                        <div class="font-display font-bold text-8xl text-emerald-500 leading-none">${d.n}</div>
-                        <div class="font-display font-bold text-2xl text-slate-700 mt-1">${d.name}</div>
-                        <div class="mt-4 bg-emerald-50 rounded-2xl p-3 border border-emerald-200">
-                            <div class="text-5xl mb-1">${d.shapeEmoji}</div>
-                            <div class="text-xs font-extrabold text-emerald-700 uppercase">Mirip ${d.shape}</div>
-                            <p class="text-xs font-bold text-slate-600 mt-1">${d.desc}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-gradient-to-br ${d.color} rounded-3xl p-6 text-white text-center shadow-lg border-b-8 border-black/15">
+                        <div class="text-xs font-extrabold uppercase tracking-wider bg-white/25 inline-block px-3 py-1 rounded-full mb-2">Mirip ${d.shape}</div>
+                        <div class="flex items-center justify-center gap-5 my-2">
+                            <span class="font-display font-bold text-8xl drop-shadow">${d.n}</span>
+                            <span class="text-7xl float-slow drop-shadow">${d.emoji}</span>
                         </div>
+                        <div class="font-display font-bold text-3xl mb-3">${d.name}</div>
+                        <button onclick="speak('Angka ${d.n}. Bentuknya mirip ${d.shape}')" class="btn-3d px-5 py-2 rounded-2xl bg-white text-slate-800 border-b-4 border-black/15 font-extrabold text-sm">🔊 Dengarkan</button>
                     </div>
-                    <div class="flex-1 w-full text-center">
-                        <h4 class="font-display font-bold text-xl text-emerald-800 mb-2">Ayo Ketuk ${d.itemName} untuk Menghitung!</h4>
-                        <p class="text-xs font-bold text-slate-500 mb-4">Terhitung: <span id="tk-count-lbl" class="text-emerald-600 font-black text-base">${countedSet.size}</span> / ${d.n}</p>
-                        <div class="flex flex-wrap justify-center gap-3">${itemsHTML}</div>
+                    <div class="bg-white border-4 border-dashed border-emerald-300 rounded-3xl p-6 text-center">
+                        <h4 class="font-display font-bold text-xl text-emerald-800 mb-1">Ayo Ketuk & Hitung!</h4>
+                        <p class="text-emerald-700 font-bold text-xs mb-4">Ketuk gambar satu per satu sampai <b>${d.n}</b>:</p>
+                        <div class="flex flex-wrap justify-center gap-3 min-h-[100px] items-center mb-4">
+                            ${Array.from({ length: d.n }, (_, i) => {
+                                const done = countedSet.has(i);
+                                return `<button onclick="tapCountItem(${i})" class="count-item ${done ? 'counted bg-emerald-100 border-emerald-500' : 'bg-slate-50 border-emerald-200'} text-4xl border-2 rounded-2xl w-14 h-14 flex items-center justify-center shadow-sm">${d.item}</button>`;
+                            }).join('')}
+                        </div>
+                        <div class="font-display font-bold text-2xl text-emerald-700">Hitungan: ${countedSet.size} / ${d.n}</div>
                     </div>
                 </div>
             `;
@@ -2084,7 +2267,10 @@
                     ${q.options.map(o => `<button onclick="answerNumberQuiz('${o}', this)" class="btn-3d py-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border-2 border-b-4 border-slate-200 font-display font-bold text-3xl text-slate-800">${o}</button>`).join('')}
                 </div>
                 <div id="nq-fb" class="hidden mt-5 p-4 rounded-2xl text-left"></div>
-                <button id="nq-next" onclick="nqState.idx++; renderNumberQuestion();" class="hidden btn-3d w-full mt-4 py-3.5 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold text-xl">Soal Berikutnya →</button>
+                <div class="flex items-center justify-between gap-3 mt-4">
+                    <button id="nq-prev" onclick="if(nqState.idx > 0){ playTone('click'); nqState.idx--; renderNumberQuestion(); }" ${nqState.idx === 0 ? 'disabled' : ''} class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-slate-100 border-b-4 border-slate-300 text-slate-700 font-display font-bold text-base sm:text-lg disabled:opacity-40 disabled:cursor-not-allowed">← Sebelumnya</button>
+                    <button id="nq-next" onclick="playTone('click'); nqState.idx++; renderNumberQuestion();" class="btn-3d flex-1 py-3.5 px-4 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold text-base sm:text-lg">${nqState.idx >= nqState.questions.length - 1 ? 'Lihat Hasil →' : 'Berikutnya →'}</button>
+                </div>
             `;
         }
 
@@ -2092,6 +2278,7 @@
             if (nqState.answered) return;
             nqState.answered = true;
             const q = nqState.questions[nqState.idx];
+            recordAttempt('Angka TK', val === q.answer);
             const fb = document.getElementById('nq-fb');
             document.querySelectorAll('#nq-opts button').forEach(b => b.disabled = true);
             if (val === q.answer) {
