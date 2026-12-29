@@ -313,59 +313,10 @@
                                     <div class="mt-2">
                                         <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 font-black text-[10px] uppercase">Pulau 8 • Puncak</span>
                                         <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Juara</h3>
-                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Tantangan campuran semua materi!</p>
-                                        <button onclick="openQuizSetup('campuran', 'singkat')" class="btn-3d w-full py-2 rounded-2xl bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-display font-bold text-sm">🚀 Mulai Tantangan</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Batu Loncatan 8-7 -->
-                    <div class="flex items-center justify-center gap-3 my-1 -translate-x-8">
-                        <div class="step-stone w-9 h-7"></div>
-                        <div class="step-stone w-7 h-5 mt-3"></div>
-                    </div>
-
-                    <!-- PULAU 7: SOAL CERITA (KIRI) -->
-                    <div class="w-full flex justify-center md:justify-start md:pl-4">
-                        <div class="treasure-island island-float-2 w-full max-w-[285px]">
-                            <div class="island-foam">
-                                <div class="island-land p-4 pt-6 text-center">
-                                    <div class="level-pin pin-purple absolute -top-6 left-5">7</div>
-                                    <span class="absolute top-2 right-4 text-xl select-none">💎</span>
-                                    <div class="mt-1">
-                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-600 text-white font-black text-[10px] uppercase">Pulau Rahasia</span>
-                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Soal Cerita</h3>
-                                        <p class="text-lime-50 font-bold text-xs mb-2.5">20+ cerita petualangan seru!</p>
-                                        <button onclick="openQuizSetup('campuran', 'cerita')" class="btn-3d w-full py-2 rounded-2xl bg-rose-500 border-b-4 border-rose-700 text-white font-display font-bold text-sm">📖 Mulai Cerita</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Batu Loncatan 7-6 -->
-                    <div class="flex items-center justify-center gap-3 my-1 translate-x-6">
-                        <div class="step-stone w-7 h-5 mb-2"></div>
-                        <div class="step-stone w-10 h-7"></div>
-                        <div class="step-stone w-7 h-5 mt-3"></div>
-                    </div>
-
-                    <!-- PULAU 6: PULUHAN & RATUSAN (KANAN) -->
-                    <div class="w-full flex justify-center md:justify-end md:pr-4">
-                        <div class="treasure-island island-float-3 w-full max-w-[285px]">
-                            <div class="island-foam">
-                                <div class="island-land p-4 pt-6 text-center">
-                                    <div class="level-pin pin-silver absolute -top-6 right-5">6</div>
-                                    <span class="absolute top-2 left-4 text-xl select-none">🪨</span>
-                                    <div class="mt-1">
-                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-black text-[10px] uppercase">Level SD</span>
-                                        <h3 class="font-display font-bold text-xl text-white drop-shadow">Pulau Ratusan</h3>
-                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Trik nol & nilai tempat!</p>
+                                        <p class="text-lime-50 font-bold text-xs mb-2.5">Tantangan campuran & Game TTS!</p>
                                         <div class="flex gap-2">
-                                            <button onclick="openTutorial('perkalian_besar')" class="btn-3d flex-1 py-1.5 rounded-xl bg-amber-100 border-b-4 border-amber-300 text-amber-900 font-extrabold text-xs">📖 Belajar</button>
-                                            <button onclick="openQuizSetup('perkalian_besar')" class="btn-3d flex-1 py-1.5 rounded-xl bg-indigo-500 border-b-4 border-indigo-700 text-white font-display font-bold text-xs">🎮 Main</button>
+                                            <button onclick="openQuizSetup('campuran', 'singkat')" class="btn-3d flex-1 py-2 rounded-2xl bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-display font-bold text-xs">🚀 Tantangan</button>
+                                            <button onclick="openTTSView()" class="btn-3d flex-1 py-2 rounded-2xl bg-white border-b-4 border-amber-300 text-amber-800 font-display font-bold text-xs">🧩 TTS Math</button>
                                         </div>
                                     </div>
                                 </div>
@@ -803,6 +754,40 @@
             </div>
         </section>
 
+        <!-- ================= VIEW 9: GAME TTS MATEMATIKA (PULAU JUARA) ================= -->
+        <section id="view-tts" class="hidden animate-pop">
+            <div class="bg-[#f5e6c8] rounded-[2rem] shadow-2xl border-4 border-amber-700 overflow-hidden">
+                <div class="p-5 sm:p-6 text-white bg-gradient-to-r from-amber-600 to-orange-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shrink-0">🧩</div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 font-black text-[10px] uppercase mb-1">Pulau 8 • Pulau Juara</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl">TTS Matematika</h2>
+                            <p class="text-amber-100 font-semibold text-sm">Isi kotak kosong mendatar & menurun agar semua hitungan benar!</p>
+                        </div>
+                    </div>
+                    <button onclick="goHome()" class="btn-3d px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border-b-4 border-black/15 text-white font-bold text-sm shrink-0">← Kembali</button>
+                </div>
+
+                <div class="p-4 sm:p-8 flex flex-col items-center gap-5">
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="loadTTSPuzzle(0)" id="tts-lvl-0" class="btn-3d px-4 py-2 rounded-xl font-display font-bold text-sm border-b-4 bg-amber-500 border-amber-700 text-white">📜 Papan 1</button>
+                        <button onclick="loadTTSPuzzle(1)" id="tts-lvl-1" class="btn-3d px-4 py-2 rounded-xl font-display font-bold text-sm border-b-4 bg-white border-amber-300 text-amber-800">📜 Papan 2</button>
+                    </div>
+
+                    <div id="tts-grid-container" class="w-full overflow-x-auto flex justify-center py-2"></div>
+
+                    <div id="tts-feedback" class="hidden w-full max-w-md p-3.5 rounded-2xl text-center font-bold text-sm animate-pop"></div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="checkTTSAnswers()" class="btn-3d px-6 py-3 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-display font-bold text-base">✅ Cek Jawaban</button>
+                        <button onclick="hintTTSAnswer()" class="btn-3d px-5 py-3 rounded-2xl bg-amber-400 border-b-4 border-amber-600 text-amber-950 font-display font-bold text-base">💡 Bantuan</button>
+                        <button onclick="resetTTSPuzzle()" class="btn-3d px-5 py-3 rounded-2xl bg-white border-b-4 border-amber-300 text-amber-800 font-display font-bold text-base">🔄 Ulangi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="text-center py-5 text-slate-400 font-bold text-xs">
@@ -1113,7 +1098,7 @@
         }
 
         function showView(viewId) {
-            ['view-home', 'view-tutorial', 'view-setup', 'view-quiz', 'view-result', 'view-tk-reading', 'view-tk-numbers', 'view-report'].forEach(id => {
+            ['view-home', 'view-tutorial', 'view-setup', 'view-quiz', 'view-result', 'view-tk-reading', 'view-tk-numbers', 'view-report', 'view-tts'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
@@ -1564,6 +1549,33 @@
                                 <div class="text-orange-600 font-display text-base mb-1">✋ Trik Cepat (×5)</div>
                                 <div>Contoh <b>8 × 5</b>: 8÷2 = <b>4</b>, tambah nol → <b>40</b>!</div>
                             </button>
+                        </div>
+                        <!-- Trik Baru dari Video: Perkalian 2 Digit Sembarang (11-99) -->
+                        <div class="bg-white rounded-2xl p-4 border-2 border-orange-300 shadow-sm space-y-3 mt-2">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-black text-[10px] uppercase mb-1">Trik Baru • 11–99</span>
+                                    <h4 class="font-display font-bold text-lg text-orange-600">🔥 Perkalian 2 Digit Sembarang (Belakang – Silang – Depan)</h4>
+                                </div>
+                                <button onclick="playTone('magic'); speakID('Trik cepat perkalian 2 digit sembarang, contoh 23 kali 14. Langkah 1, belakang kali belakang: 3 kali 4 sama dengan 12, tulis 2 simpan 1. Langkah 2, kali silang lalu jumlahkan: 2 kali 4 ditambah 3 kali 1 sama dengan 11, tambah simpanan 1 jadi 12, tulis 2 simpan 1. Langkah 3, depan kali depan: 2 kali 1 sama dengan 2, tambah simpanan 1 jadi 3. Hasilnya 322!')" class="btn-3d px-3 py-1.5 rounded-xl bg-orange-500 border-b-4 border-orange-700 text-white font-extrabold text-xs">🔊 Dengarkan Contoh</button>
+                            </div>
+                            <div class="text-center font-display font-bold text-2xl text-slate-800 bg-orange-50 rounded-xl py-2 border border-orange-200">
+                                Contoh: <span class="text-orange-600">23</span> × <span class="text-sky-600">14</span> = <span class="text-emerald-600">322</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-bold text-slate-700">
+                                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                                    <div class="text-rose-600 font-display text-sm mb-0.5">1️⃣ Belakang × Belakang</div>
+                                    <div>3 × 4 = <b>12</b><br><span class="text-rose-700">Tulis <b>2</b>, simpan 1</span></div>
+                                </div>
+                                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+                                    <div class="text-sky-600 font-display text-sm mb-0.5">2️⃣ Silang & Jumlahkan</div>
+                                    <div>(2×4)+(3×1) = 8+3 = 11<br><span class="text-sky-700">11 + 1 = <b>12</b> (tulis <b>2</b>, simpan 1)</span></div>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                                    <div class="text-emerald-600 font-display text-sm mb-0.5">3️⃣ Depan × Depan</div>
+                                    <div>2 × 1 = 2<br><span class="text-emerald-700">2 + 1 = <b>3</b> (tulis <b>3</b>)</span></div>
+                                </div>
+                            </div>
                         </div>
                     </div>`;
                 renderTutMul();
@@ -2455,6 +2467,125 @@
             }
             fb.classList.remove('hidden');
             document.getElementById('nq-next').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 7. GAME TTS MATEMATIKA (PULAU JUARA)
+        // ==========================================
+        const ttsPuzzles = [
+            // Papan 1 (5x5 - Penjumlahan & Pengurangan seperti referensi)
+            [
+                ['10', '+', '?', '=', '29'],
+                ['+',  '',  '-', '',  '-'],
+                ['25', '-', '5', '=', '?'],
+                ['=',  '',  '=', '',  '='],
+                ['?',  '+', '?', '=', '14']
+            ],
+            // Papan 2 (5x5 - Lebih menantang)
+            [
+                ['12', '+', '?', '=', '27'],
+                ['+',  '',  '-', '',  '-'],
+                ['?',  '-', '5', '=', '11'],
+                ['=',  '',  '=', '',  '='],
+                ['28', '-', '10','=', '?']
+            ]
+        ];
+        // Kunci jawaban koordinat "r,c" untuk tiap papan
+        const ttsSolutions = [
+            { '0,2': '19', '2,4': '20', '4,0': '35', '4,2': '14' },
+            { '0,2': '15', '2,0': '16', '4,4': '16' }
+        ];
+        let currentTTSIndex = 0;
+
+        function openTTSView() {
+            playTone('click');
+            showView('view-tts');
+            loadTTSPuzzle(currentTTSIndex);
+        }
+
+        function loadTTSPuzzle(idx) {
+            currentTTSIndex = idx;
+            playTone('click');
+            [0, 1].forEach(i => {
+                const btn = document.getElementById(`tts-lvl-${i}`);
+                if (!btn) return;
+                btn.className = i === idx
+                    ? 'btn-3d px-4 py-2 rounded-xl font-display font-bold text-sm border-b-4 bg-amber-500 border-amber-700 text-white'
+                    : 'btn-3d px-4 py-2 rounded-xl font-display font-bold text-sm border-b-4 bg-white border-amber-300 text-amber-800';
+            });
+            const fb = document.getElementById('tts-feedback');
+            if (fb) fb.classList.add('hidden');
+
+            const grid = ttsPuzzles[idx];
+            const cols = grid[0].length;
+            let html = `<div class="grid gap-1.5 sm:gap-2 p-3 sm:p-4 bg-[#e8d2a6] border-4 border-amber-800/40 rounded-2xl shadow-inner" style="grid-template-columns: repeat(${cols}, minmax(52px, 68px));">`;
+            grid.forEach((row, r) => {
+                row.forEach((cell, c) => {
+                    if (cell === '') {
+                        html += `<div class="w-full aspect-square"></div>`;
+                    } else if (cell === '?') {
+                        html += `<input type="number" inputmode="numeric" data-key="${r},${c}" class="tts-input w-full aspect-square rounded-xl border-2 border-amber-700 bg-white text-center font-display font-bold text-xl sm:text-2xl text-amber-900 shadow-sm focus:outline-none focus:ring-4 focus:ring-amber-400" placeholder="?">`;
+                    } else {
+                        const isOp = ['+', '-', '×', '÷', '='].includes(cell);
+                        html += `<div class="w-full aspect-square rounded-xl border-2 border-amber-700/50 ${isOp ? 'bg-[#dcc18a] text-amber-950' : 'bg-[#f8ecd1] text-slate-900'} flex items-center justify-center font-display font-bold text-xl sm:text-2xl shadow-sm">${cell}</div>`;
+                    }
+                });
+            });
+            html += `</div>`;
+            document.getElementById('tts-grid-container').innerHTML = html;
+        }
+
+        function checkTTSAnswers() {
+            const sol = ttsSolutions[currentTTSIndex];
+            const inputs = document.querySelectorAll('.tts-input');
+            let allCorrect = true;
+            let filled = 0;
+
+            inputs.forEach(inp => {
+                const key = inp.dataset.key;
+                const val = inp.value.trim();
+                if (val !== '') filled++;
+                if (val === sol[key]) {
+                    inp.classList.remove('border-rose-500', 'bg-rose-50', 'border-amber-700', 'bg-white');
+                    inp.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-800');
+                } else {
+                    allCorrect = false;
+                    inp.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-800');
+                    inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                }
+            });
+
+            const fb = document.getElementById('tts-feedback');
+            fb.classList.remove('hidden');
+            if (allCorrect && filled === inputs.length) {
+                playTone('win');
+                spawnConfetti(28);
+                addGlobalStar(2);
+                speakID('Hore! Semua jawaban TTS benar!');
+                fb.className = 'w-full max-w-md p-3.5 rounded-2xl text-center font-bold text-sm animate-pop bg-emerald-100 border-2 border-emerald-400 text-emerald-800';
+                fb.innerHTML = '🏆 Hore! Semua kotak TTS Matematika benar! +2 Bintang!';
+            } else {
+                playTone('wrong');
+                speakID('Ada yang belum tepat, coba periksa lagi ya!');
+                fb.className = 'w-full max-w-md p-3.5 rounded-2xl text-center font-bold text-sm animate-pop bg-rose-100 border-2 border-rose-400 text-rose-800';
+                fb.innerHTML = '💪 Kotak berwarna merah masih belum tepat. Coba hitung lagi ya!';
+            }
+        }
+
+        function hintTTSAnswer() {
+            const sol = ttsSolutions[currentTTSIndex];
+            const inputs = Array.from(document.querySelectorAll('.tts-input'));
+            const wrongOrEmpty = inputs.find(inp => inp.value.trim() !== sol[inp.dataset.key]);
+            if (wrongOrEmpty) {
+                playTone('magic');
+                wrongOrEmpty.value = sol[wrongOrEmpty.dataset.key];
+                wrongOrEmpty.classList.remove('border-rose-500', 'bg-rose-50', 'border-amber-700', 'bg-white');
+                wrongOrEmpty.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-800');
+            }
+        }
+
+        function resetTTSPuzzle() {
+            loadTTSPuzzle(currentTTSIndex);
         }
     </script>
 </body>
